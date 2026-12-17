@@ -226,13 +226,16 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .qs .qadd input,.qs .qadd select{min-width:0;padding:6px 4px}
 .qs .qadd button{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
 .qs .qhn{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.45}
+.mt{position:relative;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.mt .mtc{font-size:.6em;color:var(--blue)}
+.mt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.17 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18-5 판</span></p>
 </header>
 
 <section class="band" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
@@ -245,7 +248,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <div id="qHist"></div>
     <div class="qadd"><input id="qhM" type="month" min="2015-01" max="2035-12" aria-label="바뀐 달"><select id="qhR" aria-label="새 휴무일"><option value="0">일</option><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option></select><select id="qhJ" aria-label="새 주휴일"><option value="0">일</option><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option></select><button type="button" id="qhAdd">추가</button></div>
     <p class="qhn">바뀐 달과 새 휴무일·주휴일을 고르고 추가를 누르세요. 그 달 1일부터 새 요일로 계산합니다. 여러 번 바뀌었으면 여러 번 추가하면 됩니다.</p></details>
-  <div class="qr"><span class="qn" id="qn3">3</span><label>근무 형태<small id="qFirstM"></small></label><div style="display:grid;gap:6px"><select id="qFix" aria-label="근무 형태"><option value="">오전·오후 번갈아</option><option value="am">오전만</option><option value="pm">오후만</option></select><label id="qFixFromL" style="font-size:12.5px;font-weight:400;color:var(--mute)">언제부터 (비우면 처음부터)<input id="qFixFrom" type="month" min="2020-01" max="2035-12" style="margin-top:3px"></label><div class="seg" id="qFirst"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div></div>
+  <div class="qr"><span class="qn" id="qn3">3</span><label>근무 형태<small id="qFirstM"></small></label><div style="display:grid;gap:6px"><select id="qFix" aria-label="근무 형태"><option value="">오전·오후 번갈아</option><option value="am">오전만</option><option value="pm">오후만</option></select><label id="qFixFromL" style="font-size:12.5px;font-weight:400;color:var(--mute)">언제부터 (비우면 처음부터)<input id="qFixFrom" type="month" min="2020-01" max="2035-12" style="margin-top:3px"></label><div class="seg" id="qFirst" hidden><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div></div>
   <div class="qr"><span class="qn" id="qn4">4</span><label>통상임금 소송<small>참여한 것에 체크</small></label><span></span>
     <div class="qsg"><label><input type="checkbox" data-k="c1"> 1차 (처음 참여)</label><label><input type="checkbox" data-k="c1a"> 1차 추가 (공백구간)</label><label><input type="checkbox" data-k="c2"> 2차</label></div></div>
   <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
@@ -276,7 +279,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
       <select id="night"><option value="23">2h · 3h</option><option value="12">1h · 2h (단협)</option></select></div>
     <div class="r"><label for="edu">교육 시간 (h)<small>이번 달만 적용. 교육수당 = 시급 × 시간</small></label><input id="edu" type="number" inputmode="decimal" min="0" step="1"></div>
     <div class="r"><label for="ann">미사용 연차수당 (일)<small>이번 달만 적용. 이번 달에 연차수당이 나오면 일수 × 8h</small></label><input id="ann" type="number" inputmode="numeric" min="0" step="1"></div>
-    <label class="chk"><input type="checkbox" id="nosafe">이번 달 무사고 (만근 시 21만 원)</label>
+    <label class="chk"><input type="checkbox" id="nosafe">이번 달 무사고 (만근 시 21만 원)<small style="display:block;font-weight:400">이번 달만 바뀝니다. 사고 난 달만 체크를 끄세요.</small></label>
     <label class="chk"><input type="checkbox" id="myIn">명절수당도 통상임금에 포함</label>
     <label class="chk"><input type="checkbox" id="ggReal">경기 방식은 경기 실제 시급으로</label>
     <div class="r"><label for="ggWage">경기 실제 시급 (원)<small>서울운수 1호봉 17,452원 (2026년 3.2% 인상 반영, 인상 전 16,911원 · 상여 포함). 무사고 6만 원</small><small id="ggWarn" style="color:var(--amber);font-weight:700;display:none"></small></label><input id="ggWage" type="number" inputmode="numeric" min="0" step="1"></div>
@@ -287,7 +290,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="tools">
   <div class="mnav">
     <button type="button" id="prev" aria-label="이전 달">‹</button>
-    <b id="mtitle"></b>
+    <label class="mt" title="눌러서 연월 바로 고르기"><b id="mtitle"></b><span class="mtc" aria-hidden="true">▾</span><input id="mPick" type="month" min="2015-01" max="2035-12" aria-label="연월 바로 고르기"></label>
     <button type="button" id="next" aria-label="다음 달">›</button>
   </div>
     <div class="chips" role="group" aria-label="칠할 근무 종류" id="chips">
@@ -462,10 +465,11 @@ function dtypeAt(y,m,d){const w=new Date(y,m,d).getDay(),r=restFor(y,m,d);if(w==
 const flip=s=>s==='am'?'pm':'am';
 function isFirstSet(mm){return !!mm&&!!mm.firstSet;}
 function shiftMap(y,m,start){const n=new Date(y,m+1,0).getDate(),r={},ff=st.set.fixFrom,fx=st.set.fix&&(!ff||y*12+m>=(+ff.slice(0,4))*12+(+ff.slice(5,7))-1)?st.set.fix:'';let blk=-1,prev=false,last=null;for(let d=1;d<=n;d++){const w=dtypeAt(y,m,d)==='work';if(w&&!prev)blk++;if(w){r[d]=fx==='am'||fx==='pm'?fx:(blk%2===0?start:flip(start));last=r[d];}prev=w;}return {r,last,n};}
-function startShift(y,m){let cy=2024,cm=0,s='am';const tk=y*12+m;if(tk<cy*12+cm){const mm=st.m[`${y}-${pad(m+1)}`];return isFirstSet(mm)?mm.first:'am';}
+function startShift(y,m){let cy=2024,cm=0,s='am';{let e=null;for(const k in st.m){if(isFirstSet(st.m[k])&&(!e||k<e))e=k;}if(e){const ey=+e.slice(0,4),em=+e.slice(5,7)-1;if(ey*12+em<cy*12+cm){cy=ey;cm=em;}}}const tk=y*12+m;if(tk<cy*12+cm){const mm=st.m[`${y}-${pad(m+1)}`];return isFirstSet(mm)?mm.first:'am';}
   for(;;){const mm=st.m[`${cy}-${pad(cm+1)}`];if(isFirstSet(mm))s=mm.first;if(cy*12+cm===tk)return s;
     const info=shiftMap(cy,cm,s);let ny=cy,nm=cm+1;if(nm>11){nm=0;ny++;}
-    const L=info.last||s,cont=dtypeAt(cy,cm,info.n)==='work'&&dtypeAt(ny,nm,1)==='work';
+    let L=info.last||s;{const md=(st.m[`${cy}-${pad(cm+1)}`]||{}).d||{};for(let d=info.n;d>=1;d--){if(dtypeAt(cy,cm,d)==='work'){const e=md[d];if(e&&(e.s==='am'||e.s==='pm'))L=e.s;break;}}}
+    const cont=dtypeAt(cy,cm,info.n)==='work'&&dtypeAt(ny,nm,1)==='work';
     s=info.last?(cont?L:flip(L)):s;cy=ny;cm=nm;}}
 function autoShift(){return shiftMap(Y,M,startShift(Y,M)).r;}
 function eff(d,auto){const e=monR().d[d];const t=dtype(d);if(e&&e.s)return e.s;return t==='work'?auto[d]:'off';}
@@ -502,6 +506,7 @@ function calc(m,c,S0){
   if(m==='donga'||m==='gg')R=Math.round((B+Sb+MY)/176);
   if(ggR)R=S0.ggWage||R;
   if(m==='woosin')R=Math.round((B+J4+Sb+MY)/209);
+  if(S0.bpaid!==undefined&&R<H)R=H;
   const oa=seoul?c.am:Math.max(0,c.am-c.holA),op=seoul?c.pm:Math.max(0,c.pm-c.holP);
   const days=c.am+c.pm+c.la+c.yu,bd=c.full?22:Math.min(22,days);
   const L=[];
@@ -534,11 +539,11 @@ function calc(m,c,S0){
 
 function readSet(){
   const s=st.set;
-  return {wage:wage(),night:s.night,edu:+monR().edu||0,ann:+monR().ann||0,nosafe:!!s.nosafe,myIn:!!s.myIn,ggReal:!!s.ggReal,ggWage:+s.ggWage||17452};
+  return {wage:wage(),night:s.night,edu:+monR().edu||0,ann:+monR().ann||0,nosafe:monR().ns!=null?!!monR().ns:!!s.nosafe,myIn:!!s.myIn,ggReal:!!s.ggReal,ggWage:+s.ggWage||17452};
 }
 
 function renderCal(){
-  $('mtitle').textContent=`${Y}년 ${M+1}월`;
+  $('mtitle').textContent=`${Y}년 ${M+1}월`;$('mPick').value=`${Y}-${pad(M+1)}`;
   const n=ndays(),first=new Date(Y,M,1).getDay(),auto=autoShift();
   $('dowrow').innerHTML=DOW.map((x,i)=>`<div class="dow${i===0?' sun':''}">${x}</div>`).join('');
   let h='';
@@ -608,7 +613,7 @@ function renderYear(){
 // 소급분
 function sgGet(){const s=st.set,o=s.sg||{};return {m:o.m||'donga',int:!!o.int,from:'2021-05',to:s.sg2to||'2026-01'};}
 function sgS0(){const S0=readSet();let t=0;if(M%2===0)for(const k of [1,2]){let yy=Y,mm=M-k;if(mm<0){mm+=12;yy--;}if(yy*12+mm>=2021*12+4)t+=bonusOK(yy,mm)*Math.round(wageAt(yy,mm)*176);}S0.bpaid=Math.round(t/2);return S0;}
-function sgSum(m,a,b){if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}a=Math.max(a,2020*12);const sy=Y,sm=M,td=new Date();let t=0,n=0,it=0;for(let k=a;k<=b&&k<2036*12;k++){Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),d=calc(m,c,S0).pay-calc('now',c,S0).pay-S0.bpaid;t+=d;n++;const pd=new Date(Y,M+1,13);if(d>0&&pd<td)it+=d*0.06*((td-pd)/864e5)/365;}Y=sy;M=sm;return {t,n,a,it};}
+function sgSum(m,a,b){if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}a=Math.max(a,2020*12);const sy=Y,sm=M,td=new Date();let t=0,n=0,it=0;for(let k=a;k<=b&&k<2036*12;k++){Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),x=calc(m,c,S0),nw=calc('now',c,S0),d=x.R>nw.R?Math.max(0,x.pay-nw.pay-S0.bpaid):0;t+=d;n++;const pd=new Date(Y,M+1,13);if(d>0&&pd<td)it+=d*0.06*((td-pd)/864e5)/365;}Y=sy;M=sm;return {t,n,a,it};}
 function renderSgCases(m){const L=[['1차 소송 (처음 참여)',2021*12+4,2024*12+11,'2021.5~2024.12 · 그 전은 전 회사(신수) 기간이라 제외'],['1차 추가 소송 (공백구간)',2023*12+9,2024*12+11,'2023.10~2024.12 · 1차 원고에서 빠진 사람 · 구법리라 승소 불확실'],['2차 소송',2025*12,(()=>{const [y,m]=(st.set.sg2to||'2026-01').split('-').map(Number);return y*12+m-1;})(),`2025.1~${(st.set.sg2to||'2026-01').replace('-0','.').replace('-','.')} · 기간이 늘면 아래에서 끝 달 변경`]];
   const K=['c1','c1a','c2'],pk=st.set.sgPick||[];let sum=0,cnt=0,isum=0;
   $('sgCases').innerHTML=L.map(([nm,a,b,lb],i)=>{const r=sgSum(m,a,b),on=pk.includes(K[i]);if(on&&r.n){sum+=r.t;isum+=r.it;cnt++;}return `<tr><td><label class="pk"><input type="checkbox" class="sgPick" data-k="${K[i]}"${on?' checked':''}> ${nm}</label><small class="bs">${lb}${r.n&&r.a>a?` (입사 ${Math.floor(r.a/12)}.${r.a%12+1}부터)`:''}</small></td><td>${r.n?fmt(r.t):'-'}<small class="bs">${r.n?`${r.n}개월 · 이자 약 ${fmt(r.it)}`:'입사 전'}</small></td></tr>`;}).join('')
@@ -621,7 +626,7 @@ function renderSg(){
   const sy=Y,sm=M,today=new Date();let tot=0,n=0,it=0;const by={};
   for(let k=a;k<=b&&k<2036*12;k++){
     Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),now=calc('now',c,S0),x=calc(g.m,c,S0);
-    const d=x.pay-now.pay-S0.bpaid;tot+=d;n++;(by[Y]=by[Y]||{s:0,n:0}).s+=d;by[Y].n++;
+    const d=x.R>now.R?Math.max(0,x.pay-now.pay-S0.bpaid):0;tot+=d;n++;(by[Y]=by[Y]||{s:0,n:0}).s+=d;by[Y].n++;
     const pd=new Date(Y,M+1,13);if(d>0&&pd<today)it+=d*0.06*((today-pd)/864e5)/365;
   }
   Y=sy;M=sm;
@@ -641,7 +646,7 @@ function syncQS(){try{
   const DN=DOW;$('qJoin').value=st.set.join||'';$('qJoinDay').value=st.set.joinDay>=1?st.set.joinDay:'';
   $('qRest').value=String(st.set.rest);$('qJuhu').value=String(st.set.juhu);const HH=[...(st.set.hist||[])].sort((a,b)=>a.from<b.from?-1:1);$('qHist').innerHTML=HH.map(h=>`<div class="qhr"><span>${h.from.slice(0,7).replace('-','.')}부터 <b>${DOW[h.rest]} 휴무 · ${DOW[h.juhu]} 주휴</b></span><button type="button" data-qdel="${h.from}">삭제</button></div>`).join('');$('qHistN').textContent=HH.length?`(${HH.length}번)`:'';if(HH.length&&!$('qHistBox').dataset.init){$('qHistBox').open=true;}$('qHistBox').dataset.init='1';
   const fs=startShift(Y,M),fset=isFirstSet(st.m[mk()]);document.querySelectorAll('#qFirst button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fs)));
-  const fx=st.set.fix||'',ff=st.set.fixFrom||'',on=!!fx&&(!ff||Y*12+M>=(+ff.slice(0,4))*12+(+ff.slice(5,7))-1);$('qFix').value=fx;$('qFixFromL').hidden=!fx;$('qFixFrom').value=ff;$('qFirst').hidden=on;$('qFirstM').textContent=fx?(ff?`${ff.replace('-','.')}부터 ${fx==='am'?'오전':'오후'}만, 그 전은 번갈아`:'매일 같은 근무'):`번갈아면 ${Y}.${M+1} 첫 주 고르기`;const fr=document.querySelector('.firstrow');if(fr)fr.hidden=on;
+  const fx=st.set.fix||'',ff=st.set.fixFrom||'',on=!!fx&&(!ff||Y*12+M>=(+ff.slice(0,4))*12+(+ff.slice(5,7))-1);$('qFix').value=fx;$('qFixFromL').hidden=!fx;$('qFixFrom').value=ff;$('qFirst').hidden=true;$('qFirstM').textContent=fx?(ff?`${ff.replace('-','.')}부터 ${fx==='am'?'오전':'오후'}만, 그 전은 번갈아`:'매일 같은 근무'):'번갈아면 달력 바로 위 "이 달 첫 근무 주"에서 오전·오후 고르기';const fr=document.querySelector('.firstrow');if(fr)fr.hidden=on;
   const pk=st.set.sgPick||[];document.querySelectorAll('.qsg input').forEach(e=>e.checked=pk.includes(e.dataset.k));
   $('qn1').classList.toggle('ok',!!st.set.join);$('qn2').classList.toggle('ok',!!st.set.restOk);$('qn3').classList.toggle('ok',fset||!!st.set.fix);$('qn4').classList.toggle('ok',pk.length>0);
   $('qPay').textContent=$('total').textContent;
@@ -682,7 +687,7 @@ function renderLog(){const mm=monR().memo||{},auto=autoShift(),days=Object.keys(
   $('logBox').open=logOpen===null?days.length>0:logOpen;}
 $('logSum').addEventListener('click',()=>setTimeout(()=>{logOpen=$('logBox').open;},0));
 $('logList').addEventListener('click',e=>{const r=e.target.closest('[data-md]');if(r)openMemo(+r.dataset.md);});
-function render(){$('holWarn').hidden=(Y>=2020&&Y<=2035);renderCal();renderLog();syncRest();const mr=monR();$('carry').value=mr.carry||'';$('edu').value=mr.edu||'';$('ann').value=mr.ann||'';renderOut();setSum();save();}
+function render(){$('holWarn').hidden=(Y>=2020&&Y<=2035);renderCal();renderLog();syncRest();const mr=monR();$('carry').value=mr.carry||'';$('edu').value=mr.edu||'';$('ann').value=mr.ann||'';$('nosafe').checked=mr.ns!=null?!!mr.ns:!!st.set.nosafe;renderOut();setSum();save();}
 
 const HINT={am:'<b>오전</b>: 근무일을 오전 근무로 바꿉니다. 회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)가 됩니다.',
 pm:'<b>오후</b>: 근무일을 오후 근무로 바꿉니다. 회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)가 됩니다.',
@@ -722,7 +727,7 @@ function fillSet(){
   const s=st.set;
   $('rest').innerHTML=$('juhu').innerHTML=DOW.map((x,i)=>`<option value="${i}">${x}요일</option>`).join('');
   $('join').value=s.join||'';$('night').value=s.night;
-  $('nosafe').checked=s.nosafe;$('myIn').checked=s.myIn;$('ggReal').checked=s.ggReal;$('ggWage').value=s.ggWage;document.querySelectorAll('.rz').forEach(e=>{const v=(s.raise||{})[e.dataset.y];e.value=v?v:'';});
+  $('myIn').checked=s.myIn;$('ggReal').checked=s.ggReal;$('ggWage').value=s.ggWage;document.querySelectorAll('.rz').forEach(e=>{const v=(s.raise||{})[e.dataset.y];e.value=v?v:'';});
   syncWage();
 }
 function syncHob(){const j=st.set.join,h=hobAt(Y,M);$('hob').value=h;$('hob').disabled=!!j;
@@ -758,7 +763,8 @@ $('hist').addEventListener('change',e=>{const i=e.target.closest('[data-from]');
 $('night').addEventListener('change',e=>{st.set.night=e.target.value;renderOut();setSum();save();});
 for(const k of ['edu','ann'])$(k).addEventListener('input',e=>{const v=parseFloat(e.target.value);mon()[k]=v>0?v:0;renderOut();save();});
 $('ggWage').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.set.ggWage=v>0?v:17452;renderOut();save();});
-for(const k of ['nosafe','myIn','ggReal'])$(k).addEventListener('change',e=>{st.set[k]=e.target.checked;renderOut();save();});
+$('nosafe').addEventListener('change',e=>{mon().ns=e.target.checked;renderOut();setSum();save();});
+for(const k of ['myIn','ggReal'])$(k).addEventListener('change',e=>{st.set[k]=e.target.checked;renderOut();save();});
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;paint=paint===b.dataset.p?null:b.dataset.p;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!!paint&&x===b)));showHint();});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day[data-d]');if(b)apply(+b.dataset.d);});
@@ -767,6 +773,7 @@ $('carry').addEventListener('input',e=>{const v=parseFloat(e.target.value);mon()
 $('clear').addEventListener('click',()=>{const m=mon();m.d={};m.hol={};m.carry=0;render();toast('이 달을 처음 상태로 되돌렸습니다');});
 $('prev').addEventListener('click',()=>{M--;if(M<0){M=11;Y--;}syncWage();render();});
 $('next').addEventListener('click',()=>{M++;if(M>11){M=0;Y++;}syncWage();render();});
+$('mPick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;Y=+v.slice(0,4);M=+v.slice(5,7)-1;syncWage();render();});
 
 // 백업·불러오기
 const enc=o=>'BUSCAL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
