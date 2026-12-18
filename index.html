@@ -58,6 +58,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .s-la{background:light-dark(#e2f3d9,#1d3313);color:var(--green)}
 .s-yu{background:light-dark(#d9f1ed,#12302b);color:var(--teal)}
 .s-ab{background:light-dark(#fbe0dd,#3b1714);color:var(--red)}
+.s-mu{background:light-dark(#ece4f6,#2a2036);color:light-dark(#6b4c99,#c4a8e8)}
+.chint .mub{margin:6px 6px 0 0;padding:6px 10px;border-radius:8px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit;font-size:.92em}
 .s-off{color:var(--mute)}
 .day.subd{box-shadow:inset 0 0 0 2px var(--blue);background:light-dark(#f1f4fd,#142036)}
 .day.extra{box-shadow:inset 0 0 0 2px var(--amber)}
@@ -235,7 +237,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body>
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18-5 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18-11 판</span></p>
 </header>
 
 <section class="band" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
@@ -299,11 +301,11 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
       <button type="button" class="chip" data-p="la"><i style="background:var(--green)"></i>연차</button>
       <button type="button" class="chip" data-p="yu"><i style="background:var(--teal)"></i>유급</button>
       <button type="button" class="chip" data-p="ab"><i style="background:var(--red)"></i>결근</button>
+      <button type="button" class="chip" data-p="mu"><i style="background:#8b6bb8"></i>무급</button>
       <button type="button" class="chip" data-p="off">쉼</button>
       <button type="button" class="chip" data-p="sim">심야</button>
       <button type="button" class="chip" data-p="sub">대체</button>
       <button type="button" class="chip" data-p="hol" style="color:var(--red)">절</button>
-      <button type="button" class="chip" data-p="auto">되돌림</button>
       <button type="button" class="chip" data-p="info">보기만</button>
       <button type="button" class="chip" data-p="memo">메모</button>
     </div>
@@ -386,7 +388,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <li>휴무일(전일) 근무는 9h × 1.5 + 야간, 주휴일(휴일) 근무는 여기에 연장 1h × 0.5를 더합니다.</li>
     <li>대체근무: 쉬는 날 근무를 평일 휴무와 맞바꾼 경우 정상 근무로 계산합니다(가산 없음, 맞바꾼 평일은 "쉼"). 회사가 월 단위로 상계하는 방식을 따른 것이고, 주 40시간 기준으로 보면 법적으로 다르게 볼 여지가 있습니다.</li>
     <li>쉬는 요일 변경: 설정에서 "이 달부터 적용"으로 바꾸면 그 달부터 새 요일로 계산하고 이전 달은 그대로 둡니다. 회사 규정상 주말→주말, 평일→평일 변경은 1년이 지나야 하고, 평일↔주말 변경은 기간 제한이 없습니다(1년이 안 됐으면 주의 표시만 합니다).</li>
-    <li>주휴는 그달 주휴일 수만큼 주고, 그 앞 엿새 안에 결근이 있으면 그 주는 빠집니다.</li>
+    <li>주휴는 그달 주휴일 수만큼 주고, 그 앞 엿새 안(전달 마지막 주 포함)에 결근·무급이 있으면 그 주는 빠집니다.</li>
     <li>명절수당은 설날이 든 달 30만 원, 추석이 든 달 35만 원.</li>
     <li>상여는 단협 22조대로 9·11·1·3·5·7월 말에 직전 2개월 월기본급 합의 절반을 따로 줍니다. 급여는 다음 달 13일 지급. 급여 합계에는 넣지 않고, 그 달에만 예상 금액을 따로 보여 줍니다.</li>
     <li>시급: 2025년 4월~2026년 1월은 2025 단협 임금표, 2026년 2월부터 3.2% 인상(2025년 × 1.032, 3호봉 13,305원은 명세서로 확인), 2027년부터는 설정의 연도별 인상률을 2월분부터 차례로 곱함(비우면 동결), 2025년 3월 이전은 해마다 인상률(2024년 4.48%, 2023년 3.5%, 2022년 5%, 2020·2021년 동결)을 거꾸로 나눠 계산했고, 2월부터 적용합니다(2025년만 4월). 인상률과 적용 시기는 동료가 해마다 임단협 표로 확인했습니다. 원 단위 반올림은 실제 표와 몇 원 다를 수 있습니다. 명절수당 65만 원(설 30만·추석 35만)은 2024년 3월 합의라 2024년 추석부터 넣었고, 그 전 명절수당은 금액을 몰라 넣지 않았습니다. 휴무일에 절날 일하면 절수당 12.5h로 계산. 2027년 공휴일은 우주항공청 월력요항 기준(임시공휴일·선거일 미포함). 2028~2035년은 음력 날짜와 대체공휴일 규정으로 미리 계산했고, 선거일(2028.4.12·2032.4.14 총선, 2030.3.27·2035.3.28 대선, 2030.6.12·2034.5.31 지방선거)은 법정 예정일입니다. 2020~2024년은 실제 공휴일(선거일·임시공휴일 포함). 2020년 이전과 2036년 이후는 공휴일이 없어 경고가 뜹니다. 임시공휴일은 들어 있지 않습니다. 대체공휴일 처리는 회사마다 다를 수 있으니 "절" 버튼으로 끄고 켜세요.</li>
@@ -430,7 +432,7 @@ const HOL={
 const MYEONG={'2024-09':['추석',350000],'2025-01':['설',300000],'2025-10':['추석',350000],'2026-02':['설',300000],'2026-09':['추석',350000],'2027-02':['설',300000],'2027-09':['추석',350000],'2028-01':['설',300000],'2028-10':['추석',350000],'2029-02':['설',300000],'2029-09':['추석',350000],'2030-02':['설',300000],'2030-09':['추석',350000],'2031-01':['설',300000],'2031-10':['추석',350000],'2032-02':['설',300000],'2032-09':['추석',350000],'2033-01':['설',300000],'2033-09':['추석',350000],'2034-02':['설',300000],'2034-09':['추석',350000],'2035-02':['설',300000],'2035-09':['추석',350000]};
 const NAME={now:'지금 방식',donga:'동아운수 176시간',woosin:'삼성·우신 209시간',gg:'경기 공공버스 (서울운수 기준)'};
 const COL={now:'var(--grey)',donga:'var(--blue)',woosin:'var(--amber)',gg:'var(--teal)'};
-const LBL={am:'오전',pm:'오후',la:'연차',yu:'유급',ab:'결근',off:'쉼'};
+const LBL={am:'오전',pm:'오후',la:'연차',yu:'유급',ab:'결근',mu:'무급',off:'쉼'};
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const pad=n=>String(n).padStart(2,'0');
@@ -438,7 +440,7 @@ const KEY='busCalV1';
 const DEF={hob:'3',join:'',wage:null,rest:4,juhu:5,hist:[],night:'23',edu:0,ann:0,nosafe:true,myIn:false,ggReal:false,ggWage:17452,ggV:2};
 const ggMig=o=>{if(o&&o.ggV!==2){if(o.ggWage===16911||o.ggWage==null)o.ggWage=17452;o.ggV=2;}return o;};
 let st={set:{...DEF},m:{}};
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);st.set={...DEF,...ggMig({...(o.set||{})})};st.m=o.m||{};}}catch(e){}
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);st.set={...DEF,...ggMig({...(o.set||{})})};st.m=o.m||{};wMig();}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const now=new Date();
 let Y=now.getFullYear(),M=now.getMonth();
@@ -448,12 +450,22 @@ function monR(){return st.m[mk()]||{first:'am',d:{},hol:{}};}
 function mon(){const k=mk();if(!st.m[k])st.m[k]={first:'am',d:{},hol:{}};return st.m[k];}
 function yrsAt(y,m){const j=st.set.join;if(!j)return null;const [jy,jm]=j.split('-').map(Number);const mo=(y*12+m)-(jy*12+jm-1);return mo<0?null:Math.floor(mo/12);}
 function hobAt(y,m){const n=yrsAt(y,m);if(n===null)return st.set.hob;return String(n<1?1:n<4?2:Math.min(9,3+Math.floor((n-4)/3)));}
-function wageAt(y,m){if(st.set.wage)return st.set.wage;return rateOf(BASE[hobAt(y,m)],y,m);}
-function rateOf(b,y,m){const k=y*12+m;if(k>=2026*12+1){let v=Math.round(b*1.032);const R=st.set.raise||{};for(let yy=2027;yy<=2035&&k>=yy*12+1;yy++){const r=+R[yy]||0;if(r)v=Math.round(v*(1+r/100));}return v;}if(k>=2025*12+3)return b;let r=b/1.029;if(k>=2024*12+1)return Math.round(r);r/=1.0448;if(k>=2023*12+1)return Math.round(r);r/=1.035;if(k>=2022*12+1)return Math.round(r);return Math.round(r/1.05);}
-function bonusFor(y,m){if(m%2!==0)return 0;const p=[1,2].map(k=>{let yy=y,mm=m-k;if(mm<0){mm+=12;yy--;}return [yy,mm];});return p.reduce((a,[yy,mm])=>a+bonusOK(yy,mm)*Math.round(wageAt(yy,mm)*176),0)/2;}
+function wageAt(y,m){return tblW(hobAt(y,m),perOf(y*12+m));}
+// 단협표 기간: 2021=2020.1~2022.1(동결), 2022=2022.2~, 2023, 2024=2024.2~2025.3, 2025=2025.4~2026.1, 2026=2026.2~ … (매년 2월)
+function perOf(k){if(k>=2026*12+1){let p=2026;for(let yy=2027;yy<=2035;yy++)if(k>=yy*12+1)p=yy;return p;}if(k>=2025*12+3)return 2025;if(k>=2024*12+1)return 2024;if(k>=2023*12+1)return 2023;if(k>=2022*12+1)return 2022;return 2021;}
+function perLabel(p){return {2021:'2020.1~2022.1',2022:'2022.2~2023.1',2023:'2023.2~2024.1',2024:'2024.2~2025.3',2025:'2025.4~2026.1'}[p]||(p>=2035?'2035.2~':`${p}.2~${p+1}.1`);}
+function perRate(p){if(p>=2027)return +(st.set.raise||{})[p]||0;return {2022:5,2023:3.5,2024:4.48,2025:2.9,2026:3.2}[p]||0;}
+// 실제 단협표에서 확인된 값 (계산값과 1원 차이 나는 곳)
+const WFIX={2024:{2:12358}};
+function tblW(h,p){const o=(st.set.wov||{})[`${p}-${h}`];if(o)return o;const f=WFIX[p]&&WFIX[p][h];if(f)return f;if(p===2025)return BASE[h];if(p>2025)return Math.round(tblW(h,p-1)*(1+perRate(p)/100));return Math.round(tblW(h,p+1)/(1+perRate(p+1)/100));}
+function rateOf(b,y,m){return wageAt(y,m);}
+function wMig(){if(st.set.wage){const n=new Date(),y=n.getFullYear(),m=n.getMonth();st.set.wov={...(st.set.wov||{}),[`${perOf(y*12+m)}-${hobAt(y,m)}`]:+st.set.wage};st.set.wage=null;}}
+function bonusFor(y,m){if(m%2!==0)return 0;const p=[1,2].map(k=>{let yy=y,mm=m-k;if(mm<0){mm+=12;yy--;}return [yy,mm];});return p.reduce((a,[yy,mm])=>a+bonusOK(yy,mm)*muF(yy,mm)*Math.round(wageAt(yy,mm)*176),0)/2;}
+// 무급(산재·휴직) 있는 달은 상여 기준 기본급도 그만큼 깎임: 유급일수/22
+function muF(y,m){const md=(st.m[`${y}-${pad(m+1)}`]||{}).d||{};if(!Object.values(md).some(e=>e&&e.s==='mu'))return 1;const sy=Y,sm=M;Y=y;M=m;const c=counts();Y=sy;M=sm;return Math.min(22,c.am+c.pm+c.la+c.yu+c.off)/22;}
 function bonusOK(y,m){const j=st.set.join;if(!j)return 1;const [jy,jm]=j.split('-').map(Number),e=jy*12+jm-1+6,k=y*12+m,d=Math.min(Math.max(+st.set.joinDay||1,1),31);if(k<e)return 0;if(k>e||d<=1)return 1;const n=new Date(y,m+1,0).getDate();return Math.max(0,(n-Math.min(d,n)+1)/n);}
-function wageAuto(){return rateOf(BASE[hobAt(Y,M)],Y,M);}
-function wage(){return st.set.wage||wageAuto();}
+function wageAuto(){return wageAt(Y,M);}
+function wage(){return wageAt(Y,M);}
 function isHol(d){const o=monR().hol[d];if(o!==undefined)return o;return !!HOL[`${Y}-${pad(M+1)}-${pad(d)}`];}
 function holName(d){return HOL[`${Y}-${pad(M+1)}-${pad(d)}`]||'절 (직접 지정)';}
 function restFor(y,m,d){const key=`${y}-${pad(m+1)}-${pad(d)}`;let r={rest:+st.set.rest,juhu:+st.set.juhu};for(const h of [...(st.set.hist||[])].sort((a,b)=>a.from<b.from?-1:1))if(h.from<=key)r=h;return r;}
@@ -476,25 +488,28 @@ function eff(d,auto){const e=monR().d[d];const t=dtype(d);if(e&&e.s)return e.s;r
 function subOn(d){const e=monR().d[d];return !!(e&&e.sub);}
 function simOn(d){const e=monR().d[d];return !!(e&&e.sim);}
 
+// 휴무일 절: 바로 앞(없으면 뒤) 근무일이 무급이면 무급 기간으로 보고 절 8h를 주지 않음
+function muNear(d,auto){const n=ndays();for(let x=d-1;x>=1;x--)if(dtype(x)==='work')return eff(x,auto)==='mu';for(let x=d+1;x<=n;x++)if(dtype(x)==='work')return eff(x,auto)==='mu';return false;}
 function counts(){
-  const n=ndays(),auto=autoShift(),c={am:0,pm:0,la:0,yu:0,ab:0,holA:0,holP:0,jdam:0,jdpm:0,hdam:0,hdpm:0,jeol8:0,restHolWork:0,subN:0,sim:0,gh:0,juhu:0,juhuAll:0,off:0,abDays:[]};
+  const n=ndays(),auto=autoShift(),c={am:0,pm:0,la:0,yu:0,ab:0,holA:0,holP:0,jdam:0,jdpm:0,hdam:0,hdpm:0,jeol8:0,restHolWork:0,subN:0,sim:0,gh:0,juhu:0,juhuAll:0,off:0,mu:0,abDays:[]};
   for(let d=1;d<=n;d++){
     const t=dtype(d),h=isHol(d),s=eff(d,auto),wk=s==='am'||s==='pm';
     if(h)c.gh++;
     if(t==='work'){
       if(wk){c[s]++;if(h)s==='am'?c.holA++:c.holP++;}
-      else if(s==='la')c.la++;else if(s==='yu')c.yu++;else if(s==='ab'){c.ab++;c.abDays.push(d);}
+      else if(s==='la')c.la++;else if(s==='yu')c.yu++;else if(s==='ab'){c.ab++;c.abDays.push(d);}else if(s==='mu'){c.mu++;c.abDays.push(d);}
       else if(s==='off'){if(h)c.yu++;else c.off++;}
     }else if(wk&&subOn(d)){
       c[s]++;c.subN++;if(h)s==='am'?c.holA++:c.holP++;
     }else if(t==='rest'){
       if(wk){s==='am'?c.jdam++:c.jdpm++;if(h)c.restHolWork++;}
-      else if(h)c.jeol8++;
+      else if(h&&!muNear(d,auto))c.jeol8++;
     }else{ if(wk)s==='am'?c.hdam++:c.hdpm++; }
     if(wk&&simOn(d))c.sim++;
   }
+  {let py=Y,pm=M-1;if(pm<0){pm=11;py--;}const pd=(st.m[`${py}-${pad(pm+1)}`]||{}).d||{},pn=new Date(py,pm+1,0).getDate();for(let dd=pn-5;dd<=pn;dd++){const e=pd[dd];if(e&&(e.s==='ab'||e.s==='mu')&&dtypeAt(py,pm,dd)==='work')c.abDays.push(dd-pn);}}
   for(let d=1;d<=n;d++){if(dtype(d)!=='juhu')continue;c.juhuAll++;if(!c.abDays.some(a=>a<d&&a>=d-6))c.juhu++;}
-  c.full=c.ab===0;c.carry=+monR().carry||0;
+  c.full=c.ab+c.mu===0;c.carry=+monR().carry||0;
   return c;
 }
 
@@ -530,7 +545,7 @@ function calc(m,c,S0){
   if(seoul&&c.sim)L.push(['심야수당',Math.round(R*4*c.sim),`4h × ${c.sim}일`]);
   if(S0.ann)L.push(['연차수당',Math.round(R*8*S0.ann),`8h × ${S0.ann}일`]);
   if(S0.edu)L.push(['교육수당',Math.round(R*S0.edu),`${S0.edu}h`]);
-  L.push(['무사고 포상금',c.full&&S0.nosafe?(ggR?60000:210000):0,c.full?(S0.nosafe?(ggR?'경기 명세서 기준':'만근·무사고'):'무사고 아님'):'결근 있음']);
+  L.push(['무사고 포상금',c.full&&S0.nosafe?(ggR?60000:210000):0,c.full?(S0.nosafe?(ggR?'경기 명세서 기준':'만근·무사고'):'무사고 아님'):(c.ab?'결근 있음':'무급 있음')]);
   const my=MYEONG[mk()];
   if(seoul&&my&&!(m!=='now'&&S0.myIn))L.push(['명절수당',my[1],`${my[0]}이 든 달`]);
   const pay=L.reduce((a,l)=>a+l[1],0);
@@ -568,7 +583,7 @@ function renderCal(){
 function renderOut(){
   queueMicrotask(()=>{try{renderYear()}catch(e){}try{renderSg()}catch(e){}syncQS();});
   const c=counts(),S0=readSet();
-  const cn=[['정상오전',c.am],['정상오후',c.pm],['그중 절날',c.holA+c.holP],['연차',c.la],['유급(절쉼 포함)',c.yu],['결근',c.ab],['대체근무',c.subN],['전일근무',c.jdam+c.jdpm],['휴일근무',c.hdam+c.hdpm],['심야',c.sim],['주휴',c.juhu+'주'],['만근',c.full?'예':'아니오']];
+  const cn=[['정상오전',c.am],['정상오후',c.pm],['그중 절날',c.holA+c.holP],['연차',c.la],['유급(절쉼 포함)',c.yu],['결근',c.ab],['무급',c.mu],['대체근무',c.subN],['전일근무',c.jdam+c.jdpm],['휴일근무',c.hdam+c.hdpm],['심야',c.sim],['주휴',c.juhu+'주'],['만근',c.full?'예':'아니오']];
   $('cnt').innerHTML=cn.map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('');
   const r={};for(const k of ['now','donga','woosin','gg'])r[k]=calc(k,c,S0);
   $('total').innerHTML=`${fmt(r.now.pay)}<small>원</small>`;
@@ -612,7 +627,7 @@ function renderYear(){
 
 // 소급분
 function sgGet(){const s=st.set,o=s.sg||{};return {m:o.m||'donga',int:!!o.int,from:'2021-05',to:s.sg2to||'2026-01'};}
-function sgS0(){const S0=readSet();let t=0;if(M%2===0)for(const k of [1,2]){let yy=Y,mm=M-k;if(mm<0){mm+=12;yy--;}if(yy*12+mm>=2021*12+4)t+=bonusOK(yy,mm)*Math.round(wageAt(yy,mm)*176);}S0.bpaid=Math.round(t/2);return S0;}
+function sgS0(){const S0=readSet();let t=0;if(M%2===0)for(const k of [1,2]){let yy=Y,mm=M-k;if(mm<0){mm+=12;yy--;}if(yy*12+mm>=2021*12+4)t+=bonusOK(yy,mm)*muF(yy,mm)*Math.round(wageAt(yy,mm)*176);}S0.bpaid=Math.round(t/2);return S0;}
 function sgSum(m,a,b){if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}a=Math.max(a,2020*12);const sy=Y,sm=M,td=new Date();let t=0,n=0,it=0;for(let k=a;k<=b&&k<2036*12;k++){Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),x=calc(m,c,S0),nw=calc('now',c,S0),d=x.R>nw.R?Math.max(0,x.pay-nw.pay-S0.bpaid):0;t+=d;n++;const pd=new Date(Y,M+1,13);if(d>0&&pd<td)it+=d*0.06*((td-pd)/864e5)/365;}Y=sy;M=sm;return {t,n,a,it};}
 function renderSgCases(m){const L=[['1차 소송 (처음 참여)',2021*12+4,2024*12+11,'2021.5~2024.12 · 그 전은 전 회사(신수) 기간이라 제외'],['1차 추가 소송 (공백구간)',2023*12+9,2024*12+11,'2023.10~2024.12 · 1차 원고에서 빠진 사람 · 구법리라 승소 불확실'],['2차 소송',2025*12,(()=>{const [y,m]=(st.set.sg2to||'2026-01').split('-').map(Number);return y*12+m-1;})(),`2025.1~${(st.set.sg2to||'2026-01').replace('-0','.').replace('-','.')} · 기간이 늘면 아래에서 끝 달 변경`]];
   const K=['c1','c1a','c2'],pk=st.set.sgPick||[];let sum=0,cnt=0,isum=0;
@@ -689,11 +704,12 @@ $('logSum').addEventListener('click',()=>setTimeout(()=>{logOpen=$('logBox').ope
 $('logList').addEventListener('click',e=>{const r=e.target.closest('[data-md]');if(r)openMemo(+r.dataset.md);});
 function render(){$('holWarn').hidden=(Y>=2020&&Y<=2035);renderCal();renderLog();syncRest();const mr=monR();$('carry').value=mr.carry||'';$('edu').value=mr.edu||'';$('ann').value=mr.ann||'';$('nosafe').checked=mr.ns!=null?!!mr.ns:!!st.set.nosafe;renderOut();setSum();save();}
 
-const HINT={am:'<b>오전</b>: 근무일을 오전 근무로 바꿉니다. 회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)가 됩니다.',
-pm:'<b>오후</b>: 근무일을 오후 근무로 바꿉니다. 회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)가 됩니다.',
+const HINT={am:'<b>오전</b>: 근무일을 오전 근무로 바꿉니다. 회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)가 됩니다. 잘못 눌렀으면 같은 날을 한 번 더 누르면 되돌아갑니다.',
+pm:'<b>오후</b>: 근무일을 오후 근무로 바꿉니다. 회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)가 됩니다. 잘못 눌렀으면 같은 날을 한 번 더 누르면 되돌아갑니다.',
 la:'<b>연차</b>: 연차 쓴 날. 기본급 일수에 들어가고 만근도 그대로입니다. 연장·야간수당만 안 붙습니다.',
 yu:'<b>유급</b>: 청원(경조사) 등 회사가 유급으로 처리한 날. 연차와 똑같이 계산합니다.',
 ab:'<b>결근</b>: 무단·개인 사정 결근. 그 주 주휴, 무사고 포상금이 빠지고 기본급이 일할로 줄어듭니다.',
+mu:'<b>무급</b>: 산재·휴직처럼 회사 급여가 안 나오는 날. 그날 기본급·수당이 없고, 그 주 주휴와 무사고 포상금도 빠지고, 그 달을 기준으로 나오는 상여도 무급 날짜만큼 줄어듭니다. 명절수당은 그대로 나옵니다. 오래 쉬었으면 아래 버튼으로 한 달을 한 번에 칠하세요.',
 off:'<b>쉼</b>: 회사가 쉬라고 한 날. 결근이 아니라 <b>만근 유지</b>, 기본급 176h 그대로(만근 보전). 절에 쉬면 "절쉼"으로 유급.',
 sim:'<b>심야</b>: 심야 운행한 날에 누르면 4h분이 더 붙습니다. 다시 누르면 취소됩니다.',
 sub:'<b>대체</b>: 쉬는 날 근무를 평일 휴무와 맞바꾼(상계) 경우. 회색 칸에 오전·오후를 칠한 뒤 누르면 가산 없이 정상 근무로 계산합니다. 맞바꿔 쉰 평일은 "쉼"으로 칠하세요.',
@@ -701,7 +717,8 @@ hol:'<b>절</b>: 공휴일 켜고 끄기. 인정 안 되는 대체공휴일은 �
 auto:'<b>되돌림</b>: 누른 날을 처음 상태로 돌립니다.',
 memo:'<b>메모</b>: 날짜를 누르면 노선·차번호·출근 시간을 적을 수 있습니다. 메모가 있는 날은 칸에 파란 점이 찍히고, 달력 아래 "이 달 운행 메모"에 모여 나옵니다. 급여 계산에는 영향 없음.',
 info:'<b>보기만</b>: 날짜를 눌러도 바뀌지 않고, 그날이 어떤 날로 계산되는지만 보여 줍니다. 고른 버튼을 한 번 더 누르면 이 설명이 닫힙니다.'};
-function showHint(){const c=$('chint');c.hidden=!paint;if(!paint)return;c.innerHTML='<span style="color:var(--mute)">① 버튼 고르기 → ② 날짜 누르기.</span> '+(HINT[paint]||'');}
+function showHint(){const c=$('chint');c.hidden=!paint;if(!paint)return;c.innerHTML='<span style="color:var(--mute)">① 버튼 고르기 → ② 날짜 누르기.</span> '+(HINT[paint]||'')+(paint==='mu'?'<br><button type="button" class="mub" data-mu="all">이 달 근무일 모두 무급</button><button type="button" class="mub" data-mu="clr">이 달 무급 모두 지우기</button>':'');}
+$('chint').addEventListener('click',e=>{const b=e.target.closest('[data-mu]');if(!b)return;const m=mon(),n=ndays();let k=0;for(let d=1;d<=n;d++){if(b.dataset.mu==='all'){if(dtype(d)==='work'){m.d[d]={s:'mu'};k++;}}else if(m.d[d]&&m.d[d].s==='mu'){delete m.d[d];k++;}}render();toast(b.dataset.mu==='all'?`${M+1}월 근무일 ${k}일을 무급으로 칠했습니다`:`${M+1}월 무급 ${k}일을 지웠습니다`);});
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800);}
 
 function apply(d){
@@ -714,7 +731,8 @@ function apply(d){
   else if(paint==='sim'){if(!wk){toast('근무한 날에만 심야를 붙일 수 있습니다');return;}e.sim=!e.sim;}
   else if(paint==='sub'){if(t==='work'){toast('대체는 쉬는 날(회색 칸)에 쓰는 버튼입니다');return;}if(!wk){toast('먼저 오전이나 오후를 칠한 뒤 대체를 누르세요');return;}e.sub=!e.sub;}
   else if(paint==='auto'){delete m.d[d];}
-  else if(['la','yu','ab'].includes(paint)&&t!=='work'){toast('연차·유급·결근은 근무일에만 넣을 수 있습니다');return;}
+  else if(['am','pm','la','yu','ab','mu','off'].includes(paint)&&m.d[d]&&m.d[d].s===paint){delete m.d[d];toast('같은 버튼을 한 번 더 눌러 처음 상태로 되돌렸습니다');}
+  else if(['la','yu','ab','mu'].includes(paint)&&t!=='work'){toast('연차·유급·결근·무급은 근무일에만 넣을 수 있습니다');return;}
   else{e.s=paint;if(paint==='off'||!['am','pm'].includes(paint)){e.sim=false;e.sub=false;}
     if(t!=='work'&&paint==='off')delete m.d[d];
     if(t==='work'&&paint===auto[d]&&!e.sim)delete m.d[d];}
@@ -733,10 +751,10 @@ function fillSet(){
 function syncHob(){const j=st.set.join,h=hobAt(Y,M);$('hob').value=h;$('hob').disabled=!!j;
   $('hobHint').textContent=j?`입사 연월로 자동: ${Y}년 ${M+1}월 기준 근속 ${yrsAt(Y,M)??0}년 → ${h}호봉`:'2025 단협 임금산정표';
   $('joinHint').textContent=j?'지우면 호봉을 직접 고를 수 있습니다':'넣으면 호봉이 자동으로 정해집니다 (입사한 달에 오름)';}
-function syncWage(){syncHob();$('wage').value=wage();$('wageHint').textContent=st.set.wage?'직접 입력한 값 (비우면 자동)':(Y*12+M>=2027*12+1?(()=>{const R=st.set.raise||{},L=[];for(let yy=2027;yy<=2035&&Y*12+M>=yy*12+1;yy++)if(+R[yy])L.push(`${yy} +${R[yy]}%`);return L.length?`자동: 2026년 시급 → ${L.join(', ')}`:'자동: 2026년과 같음 (인상률 미입력 = 동결)';})():Y*12+M>=2026*12+1?'자동: 2025년 × 1.032 (2026.2~)':Y*12+M>=2025*12+3?'자동: 2025년 단협 (2025.4~2026.1)':Y*12+M>=2024*12+1?'자동: 2025년 ÷ 1.029 (2024.2~2025.3)':Y*12+M>=2023*12+1?'자동: 2024년 ÷ 1.0448 (2023.2~2024.1)':Y*12+M>=2022*12+1?'자동: 2023년 ÷ 1.035 (2022.2~2023.1)':'자동: 2022년 ÷ 1.05 (2020·2021 동결)');}
-$('join').addEventListener('change',e=>{st.set.join=e.target.value||'';st.set.wage=null;syncWage();render();});
-$('hob').addEventListener('change',e=>{st.set.hob=e.target.value;st.set.wage=null;syncWage();render();});
-$('wage').addEventListener('input',e=>{const v=parseInt(e.target.value,10);st.set.wage=v>0?v:null;$('wageHint').textContent=st.set.wage?'직접 입력한 값 (비우면 자동)':'자동';renderOut();setSum();save();});
+function syncWage(){syncHob();$('wage').value=wage();const wk=`${perOf(Y*12+M)}-${hobAt(Y,M)}`;$('wageHint').textContent=(st.set.wov||{})[wk]?`직접 입력: ${perLabel(perOf(Y*12+M))} · ${hobAt(Y,M)}호봉에만 적용 (비우면 자동)`:(WFIX[perOf(Y*12+M)]||{})[hobAt(Y,M)]?`단협표 값 (${perLabel(perOf(Y*12+M))} · ${hobAt(Y,M)}호봉)`:(Y*12+M>=2027*12+1?(()=>{const R=st.set.raise||{},L=[];for(let yy=2027;yy<=2035&&Y*12+M>=yy*12+1;yy++)if(+R[yy])L.push(`${yy} +${R[yy]}%`);return L.length?`자동: 2026년 시급 → ${L.join(', ')}`:'자동: 2026년과 같음 (인상률 미입력 = 동결)';})():Y*12+M>=2026*12+1?'자동: 2025년 × 1.032 (2026.2~)':Y*12+M>=2025*12+3?'자동: 2025년 단협 (2025.4~2026.1)':Y*12+M>=2024*12+1?'자동: 2025년 ÷ 1.029 (2024.2~2025.3)':Y*12+M>=2023*12+1?'자동: 2024년 ÷ 1.0448 (2023.2~2024.1)':Y*12+M>=2022*12+1?'자동: 2023년 ÷ 1.035 (2022.2~2023.1)':'자동: 2022년 ÷ 1.05 (2020·2021 동결)');}
+$('join').addEventListener('change',e=>{st.set.join=e.target.value||'';syncWage();render();});
+$('hob').addEventListener('change',e=>{st.set.hob=e.target.value;syncWage();render();});
+$('wage').addEventListener('input',e=>{const v=parseInt(e.target.value,10),k=`${perOf(Y*12+M)}-${hobAt(Y,M)}`;st.set.wov={...(st.set.wov||{})};if(v>0)st.set.wov[k]=v;else delete st.set.wov[k];$('wageHint').textContent=v>0?`직접 입력: ${perLabel(perOf(Y*12+M))} · ${hobAt(Y,M)}호봉에만 적용 (비우면 자동)`:'자동';renderOut();setSum();save();});
 $('wage').addEventListener('blur',syncWage);
 document.querySelectorAll('.rz').forEach(e=>e.addEventListener('input',()=>{const v=parseFloat(e.value);st.set.raise={...(st.set.raise||{})};if(v>0&&v<=30)st.set.raise[e.dataset.y]=v;else delete st.set.raise[e.dataset.y];syncWage();renderOut();setSum();save();}));
 let restMode='all';
@@ -788,7 +806,7 @@ $('bkShare').addEventListener('click',()=>{try{navigator.share({title:'버스 �
 let bkArm=0;
 $('bkLoad').addEventListener('click',()=>{let o;try{o=dec($('bkIn').value);if(!o||typeof o!=='object'||!o.set||!o.m)throw 0;}catch(e){toast('코드가 올바르지 않습니다. BUSCAL1: 부터 끝까지 다 붙여 넣었는지 확인하세요');return;}
   const b=$('bkLoad');if(Date.now()-bkArm>6000){bkArm=Date.now();b.textContent='한 번 더 누르면 덮어씁니다';setTimeout(()=>{b.textContent='불러오기';},6000);return;}
-  bkArm=0;b.textContent='불러오기';st={set:{...DEF,...ggMig({...o.set})},m:o.m||{}};save();fillSet();render();$('bkIn').value='';toast('불러왔습니다');});
+  bkArm=0;b.textContent='불러오기';st={set:{...DEF,...ggMig({...o.set})},m:o.m||{}};wMig();save();fillSet();render();$('bkIn').value='';toast('불러왔습니다');});
 document.querySelector('.chip[data-p="am"]').setAttribute('aria-pressed','true');
 document.querySelectorAll('.chip:not([data-p="am"])').forEach(x=>x.setAttribute('aria-pressed','false'));
 fillSet();render();showHint();
