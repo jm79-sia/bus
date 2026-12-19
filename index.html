@@ -237,7 +237,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body>
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18-11 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.19-3 판</span></p>
 </header>
 
 <section class="band" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
@@ -387,7 +387,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <li>절: 근무일에 일하면 절수당 (8h + 9h × 0.5) = 12.5h. 휴무일에 걸린 절은 8h. 주휴일에 걸린 절은 없음.</li>
     <li>휴무일(전일) 근무는 9h × 1.5 + 야간, 주휴일(휴일) 근무는 여기에 연장 1h × 0.5를 더합니다.</li>
     <li>대체근무: 쉬는 날 근무를 평일 휴무와 맞바꾼 경우 정상 근무로 계산합니다(가산 없음, 맞바꾼 평일은 "쉼"). 회사가 월 단위로 상계하는 방식을 따른 것이고, 주 40시간 기준으로 보면 법적으로 다르게 볼 여지가 있습니다.</li>
-    <li>쉬는 요일 변경: 설정에서 "이 달부터 적용"으로 바꾸면 그 달부터 새 요일로 계산하고 이전 달은 그대로 둡니다. 회사 규정상 주말→주말, 평일→평일 변경은 1년이 지나야 하고, 평일↔주말 변경은 기간 제한이 없습니다(1년이 안 됐으면 주의 표시만 합니다).</li>
+    <li>쉬는 요일 변경: 맨 위 처음 설정의 "쉬는 요일이 바뀐 적 있으면 추가"에 바뀐 달과 새 요일을 넣으면 그 달 1일부터 새 요일로 계산하고 이전 달은 그대로 둡니다(여러 번 추가 가능). 회사 규정상 주말→주말, 평일→평일 변경은 1년이 지나야 하고, 평일↔주말 변경은 기간 제한이 없습니다(1년이 안 됐으면 주의 표시만 합니다).</li>
     <li>주휴는 그달 주휴일 수만큼 주고, 그 앞 엿새 안(전달 마지막 주 포함)에 결근·무급이 있으면 그 주는 빠집니다.</li>
     <li>명절수당은 설날이 든 달 30만 원, 추석이 든 달 35만 원.</li>
     <li>상여는 단협 22조대로 9·11·1·3·5·7월 말에 직전 2개월 월기본급 합의 절반을 따로 줍니다. 급여는 다음 달 13일 지급. 급여 합계에는 넣지 않고, 그 달에만 예상 금액을 따로 보여 줍니다.</li>
@@ -437,8 +437,8 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const pad=n=>String(n).padStart(2,'0');
 const KEY='busCalV1';
-const DEF={hob:'3',join:'',wage:null,rest:4,juhu:5,hist:[],night:'23',edu:0,ann:0,nosafe:true,myIn:false,ggReal:false,ggWage:17452,ggV:2};
-const ggMig=o=>{if(o&&o.ggV!==2){if(o.ggWage===16911||o.ggWage==null)o.ggWage=17452;o.ggV=2;}return o;};
+const DEF={hob:'3',join:'',wage:null,rest:4,juhu:5,hist:[],night:'23',edu:0,ann:0,nosafe:true,myIn:false,ggReal:true,ggWage:17452,ggV:3};
+const ggMig=o=>{if(o&&o.ggV!==2&&o.ggV!==3){if(o.ggWage===16911||o.ggWage==null)o.ggWage=17452;}if(o&&o.ggV!==3){o.ggReal=true;o.ggV=3;}return o;};
 let st={set:{...DEF},m:{}};
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);st.set={...DEF,...ggMig({...(o.set||{})})};st.m=o.m||{};wMig();}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
@@ -461,8 +461,8 @@ function tblW(h,p){const o=(st.set.wov||{})[`${p}-${h}`];if(o)return o;const f=W
 function rateOf(b,y,m){return wageAt(y,m);}
 function wMig(){if(st.set.wage){const n=new Date(),y=n.getFullYear(),m=n.getMonth();st.set.wov={...(st.set.wov||{}),[`${perOf(y*12+m)}-${hobAt(y,m)}`]:+st.set.wage};st.set.wage=null;}}
 function bonusFor(y,m){if(m%2!==0)return 0;const p=[1,2].map(k=>{let yy=y,mm=m-k;if(mm<0){mm+=12;yy--;}return [yy,mm];});return p.reduce((a,[yy,mm])=>a+bonusOK(yy,mm)*muF(yy,mm)*Math.round(wageAt(yy,mm)*176),0)/2;}
-// 무급(산재·휴직) 있는 달은 상여 기준 기본급도 그만큼 깎임: 유급일수/22
-function muF(y,m){const md=(st.m[`${y}-${pad(m+1)}`]||{}).d||{};if(!Object.values(md).some(e=>e&&e.s==='mu'))return 1;const sy=Y,sm=M;Y=y;M=m;const c=counts();Y=sy;M=sm;return Math.min(22,c.am+c.pm+c.la+c.yu+c.off)/22;}
+// 결근·무급(산재·휴직) 있는 달은 상여 기준 기본급도 그만큼 깎임: 유급일수/22
+function muF(y,m){const md=(st.m[`${y}-${pad(m+1)}`]||{}).d||{};if(!Object.values(md).some(e=>e&&(e.s==='mu'||e.s==='ab')))return 1;const sy=Y,sm=M;Y=y;M=m;const c=counts();Y=sy;M=sm;return Math.min(22,c.am+c.pm+c.la+c.yu+c.off)/22;}
 function bonusOK(y,m){const j=st.set.join;if(!j)return 1;const [jy,jm]=j.split('-').map(Number),e=jy*12+jm-1+6,k=y*12+m,d=Math.min(Math.max(+st.set.joinDay||1,1),31);if(k<e)return 0;if(k>e||d<=1)return 1;const n=new Date(y,m+1,0).getDate();return Math.max(0,(n-Math.min(d,n)+1)/n);}
 function wageAuto(){return wageAt(Y,M);}
 function wage(){return wageAt(Y,M);}
@@ -708,7 +708,7 @@ const HINT={am:'<b>오전</b>: 근무일을 오전 근무로 바꿉니다. 회�
 pm:'<b>오후</b>: 근무일을 오후 근무로 바꿉니다. 회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)가 됩니다. 잘못 눌렀으면 같은 날을 한 번 더 누르면 되돌아갑니다.',
 la:'<b>연차</b>: 연차 쓴 날. 기본급 일수에 들어가고 만근도 그대로입니다. 연장·야간수당만 안 붙습니다.',
 yu:'<b>유급</b>: 청원(경조사) 등 회사가 유급으로 처리한 날. 연차와 똑같이 계산합니다.',
-ab:'<b>결근</b>: 무단·개인 사정 결근. 그 주 주휴, 무사고 포상금이 빠지고 기본급이 일할로 줄어듭니다.',
+ab:'<b>결근</b>: 무단·개인 사정 결근. 그 주 주휴, 무사고 포상금이 빠지고 기본급이 일할로 줄어듭니다. 그 달을 기준으로 나오는 상여도 결근한 날만큼 줄어듭니다.',
 mu:'<b>무급</b>: 산재·휴직처럼 회사 급여가 안 나오는 날. 그날 기본급·수당이 없고, 그 주 주휴와 무사고 포상금도 빠지고, 그 달을 기준으로 나오는 상여도 무급 날짜만큼 줄어듭니다. 명절수당은 그대로 나옵니다. 오래 쉬었으면 아래 버튼으로 한 달을 한 번에 칠하세요.',
 off:'<b>쉼</b>: 회사가 쉬라고 한 날. 결근이 아니라 <b>만근 유지</b>, 기본급 176h 그대로(만근 보전). 절에 쉬면 "절쉼"으로 유급.',
 sim:'<b>심야</b>: 심야 운행한 날에 누르면 4h분이 더 붙습니다. 다시 누르면 취소됩니다.',
