@@ -62,11 +62,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .s-pa{background:light-dark(#f6ead6,#33270f);color:light-dark(#8a5a12,#e0b46a)}
 .s-mu{background:light-dark(#ece4f6,#2a2036);color:light-dark(#6b4c99,#c4a8e8)}
 .rzgap td{color:var(--mute);font-size:.92em;border-top:1px dashed var(--line,#ccc)}
-.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:1120px;margin:0 auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1.75fr .9fr;gap:6px;max-width:1120px;margin:0 auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--rule)}
 .tabs button{min-height:46px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:700}
-.tabs button[data-tab=pay]{color:var(--blue);border-color:var(--blue)}.tabs button[data-tab=sg]{color:var(--amber);border-color:var(--amber)}.tabs button[data-tab=pay][aria-selected=true]{background:var(--blue);color:var(--bg)}.tabs button[data-tab=sg][aria-selected=true]{background:var(--amber);color:var(--bg)}body[data-tab=pay] .tabs{border-bottom:2px solid var(--blue)}body[data-tab=sg] .tabs{border-bottom:2px solid var(--amber)}
-body[data-tab="pay"] .t-sg{display:none!important}
-body[data-tab="sg"] .t-pay{display:none!important}
+.tabs button[data-tab=pay]{color:var(--blue);border-color:var(--blue)}.tabs button[data-tab=sg]{color:var(--amber);border-color:var(--amber)}.tabs button[data-tab=pay][aria-selected=true]{background:var(--blue);color:var(--bg)}.tabs button[data-tab=sg][aria-selected=true]{background:var(--amber);color:var(--bg)}body[data-tab=pay] .tabs{border-bottom:2px solid var(--blue)}body[data-tab=sg] .tabs{border-bottom:2px solid var(--amber)}.tabs button[data-tab=help]{color:var(--teal);border-color:var(--teal)}.tabs button[data-tab=help][aria-selected=true]{background:var(--teal);color:var(--bg)}body[data-tab=help] .tabs{border-bottom:2px solid var(--teal)}.tabs button{padding:0 4px;font-size:15.5px;white-space:nowrap}.help{max-width:760px}.help h2{margin-top:0}.help h3{font-size:19px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}.help p,.help li{line-height:1.6}.help ul,.help ol{padding-left:20px;margin:6px 0}.help li{margin:4px 0}.htab{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}.htab th,.htab td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}.htab th{color:var(--mute);font-weight:600}.htab td:first-child{white-space:nowrap;font-weight:700}.htab small{display:block;font-weight:400;color:var(--mute)}.c-pay{color:var(--blue)}.c-sg{color:var(--amber)}.c-help{color:var(--teal)}
+body:not([data-tab="pay"]) .t-pay{display:none!important}
+body:not([data-tab="sg"]) .t-sg{display:none!important}
+body:not([data-tab="help"]) .t-help{display:none!important}
 .rz2{padding:8px 0;border-bottom:1px solid var(--rule)}.rzh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:6px}.rzh small{color:var(--mute);font-size:.85em}.rzg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rzc{display:grid!important;gap:4px;font-size:.85em;color:var(--mute)}.rzc input{width:100%!important;min-width:0;box-sizing:border-box;height:50px!important;min-height:50px!important;margin:0!important;padding:0 10px!important;border:1px solid var(--rule)!important;border-radius:12px!important;background:var(--bg)!important;color:var(--ink)!important;font:inherit!important;font-size:16px!important;text-align:left!important;-webkit-appearance:none;appearance:none}.rzc input:disabled{opacity:.55}.rzc input::-webkit-date-and-time-value{text-align:left}
 #chips:not(.open) .chip.x{display:none}#chips .chip.more{font-weight:700;color:var(--blue)}
 #qsHead{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -252,9 +253,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.20-12 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.20-13 판</span></p>
 </header>
-<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button></nav>
+<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button></nav>
 
 <section class="band t-pay" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
 <div class="qs" id="qs">
@@ -402,6 +403,97 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <p class="note">지금 방식 = 급여 + 실제 상여. 다른 방식은 상여가 시급에 녹아 있습니다. 경기 방식 명절수당은 없음.</p>
 </section>
 
+
+<section class="band t-help" aria-label="설명서" style="padding-top:8px">
+<div class="help">
+<h2>설명서</h2>
+<p class="note">계산기는 주소만 열면 바로 쓸 수 있고, 가입이나 앱 설치가 필요 없습니다. 입력한 내용은 내 휴대폰 브라우저에만 저장되고 다른 사람에게 보이지 않습니다.</p>
+
+<h3>시작하기</h3>
+<ul>
+<li>주소: <b>ggoman77.github.io/bus</b></li>
+<li><b>크롬이나 삼성 인터넷에서 여세요.</b> 카톡 안에서 열면 입력한 내용이 지워질 수 있습니다. 오른쪽 아래 ⋮ → "다른 브라우저로 열기".</li>
+<li>크롬 ⋮ → "홈 화면에 추가"를 하면 앱처럼 바로 열립니다.</li>
+<li>제목 아래 "○○○○.○○.○○-○ 판"이 버전입니다. 최신 판과 다르면 주소 끝에 <b>?v=숫자</b>를 붙여 다시 여세요(예: ggoman77.github.io/bus/?v=1220).</li>
+<li>위쪽 탭: <b class="c-pay">급여</b>(처음 설정·달력·이번 달 급여·1년 합계), <b class="c-sg">통상임금 소급분·비교</b>(판결 소급분·방식별 비교), <b class="c-help">설명서</b>(이 화면). 입력은 한 번만 하면 모든 탭이 같이 씁니다.</li>
+</ul>
+
+<h3>처음 설정</h3>
+<p>급여 탭 맨 위 "처음이면 이것만 하세요"의 네 가지만 고르면 급여와 소급분이 자동으로 나옵니다.</p>
+<ol>
+<li><b>입사 연월·일</b>: 호봉, 시급, 상여 시작, 소급분이 모두 이것으로 정해집니다. 날짜는 첫 상여 일할 계산용이라 모르면 비워 둡니다.</li>
+<li><b>쉬는 요일</b>: 입사 때 휴무일과 주휴일. 바뀐 적이 있으면 "쉬는 요일이 바뀐 적 있으면 추가"에 바뀐 달과 새 요일을 넣습니다. 여러 번 추가할 수 있습니다.</li>
+<li><b>근무 형태</b>: 보통은 오전·오후 번갈아. 오전만·오후만이면 그것과 시작 달을 고릅니다.</li>
+<li><b>통상임금 소송</b>: 참여한 소송(1차 처음 참여 / 1차 추가 공백 구간 / 2차)에 체크합니다.</li>
+</ol>
+<p>카드 제목을 누르면 접히고, 접으면 이번 달 예상 급여와 소급분 합계만 남습니다.</p>
+
+<h3>달력 쓰기</h3>
+<p>입력하지 않은 달은 만근, 오전·오후 번갈아, 추가근무·심야 없음으로 계산합니다. 연차·결근·추가근무·심야가 있던 날만 고치면 됩니다.</p>
+<p><b>칠하는 법</b>: 버튼을 고른 뒤 날짜를 누릅니다. 평소엔 6개만 보이고 <b>더보기</b>를 누르면 나머지가 나옵니다. 잘못 칠했으면 같은 버튼으로 그 날을 한 번 더 누르면 되돌아갑니다. 버튼을 끈 채 날짜를 누르면 그날 계산 내용만 보여 줍니다.</p>
+<div style="overflow-x:auto"><table class="htab"><thead><tr><th>버튼</th><th>쓰는 날</th><th>계산</th></tr></thead><tbody>
+<tr><td>오전·오후</td><td>근무가 바뀐 날, 쉬는 날 추가 근무</td><td>회색 칸(쉬는 날)에 누르면 추가 근무(전일·휴일근무)</td></tr>
+<tr><td>연차</td><td>연차 쓴 날</td><td>기본급·만근 그대로, 연장·야간만 없음</td></tr>
+<tr><td>결근</td><td>무단·개인 사정 결근</td><td>기본급 일할, 그 주 주휴·무사고 빠짐, 상여도 줄어듦</td></tr>
+<tr><td>쉼</td><td>회사가 쉬라고 한 날</td><td>결근 아님, 일한 날처럼 기본급 8h</td></tr>
+<tr><td>심야</td><td>심야 운행한 날</td><td>4h분 추가</td></tr>
+<tr><td>유급 <small>더보기</small></td><td>청원(경조사) 등 유급 처리한 날</td><td>연차와 같음</td></tr>
+<tr><td>무급 <small>더보기</small></td><td>산재·휴직 등 급여가 안 나오는 날</td><td>결근과 같음. "이 달 근무일 모두 무급"으로 한 달을 한 번에</td></tr>
+<tr><td>파업 <small>더보기</small></td><td>파업으로 운행 안 한 날</td><td>그날 기본급·상여만 줄어듦, 주휴는 그대로</td></tr>
+<tr><td>반일 <small>더보기</small></td><td>부분파업·조퇴</td><td>기본급 4h만, 연장·야간 없음, 상여 반나절만큼 줄어듦, 주휴·무사고 그대로</td></tr>
+<tr><td>대체 <small>더보기</small></td><td>쉬는 날 근무를 평일 휴무와 맞바꾼 날</td><td>가산 없이 정상 근무(맞바꾼 평일은 "쉼")</td></tr>
+<tr><td>절 <small>더보기</small></td><td>공휴일 켜고 끄기</td><td>임시공휴일·선거일은 켜기</td></tr>
+<tr><td>메모 <small>더보기</small></td><td>노선·차번호·출근 시간</td><td>계산에 영향 없음</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>오전·오후 이어짐</b>: 입사 달 첫 주만 맞추면 쭉 이어집니다. 조가 바뀐 달은 달력 위 첫 주 오전·오후를 다시 맞춥니다.</li>
+<li><b>무사고 수당</b>: 달마다 따로. 사고 난 달만 설정의 "이번 달 무사고" 체크를 끕니다.</li>
+<li><b>연차수당·교육수당</b>: 그 달 설정에 명세서 금액(원)을 그대로 넣습니다.</li>
+<li><b>달 이동</b>: ‹ › 또는 달력 제목(○년 ○월)을 눌러 바로 갑니다. 공휴일은 2020~2035년이 들어 있습니다.</li>
+</ul>
+
+<h3>시급과 임금 인상률</h3>
+<ul>
+<li><b>임금 인상</b>: 매년 2월에 전 호봉 시급이 오릅니다(2025년만 4월). 2020·2021 동결, 2022 5%, 2023 3.5%, 2024 4.48%, 2025 2.9%, 2026 3.2%.</li>
+<li><b>호봉</b>: 입사일 기준(1년 미만 1호봉, 1~4년 2호봉, 4~7년 3호봉 …). 1일 입사자는 한 달 먼저 오릅니다(예: 2022.9.1 입사 → 2026.8부터 3호봉).</li>
+<li><b>시급 직접 고치기</b>: 명세서와 다르면 그 기간의 아무 달로 가서 설정의 "시급" 칸에 적습니다. 그 기간·그 호봉에만 적용되고, 비우면 자동값으로 돌아갑니다.</li>
+<li><b>해마다 인상률</b>: 설정 "연도별 임금 인상률 · 실제 반영 달"에서 그 해 인상률(%)만 적으면 2월분부터 자동 반영됩니다. 비우면 동결.</li>
+<li><b>늦게 합의된 해</b>: "실제 반영 달"에 오른 시급이 명세서에 처음 찍힌 근무 달을 넣으면, 그 전 달은 명세서와 같은 옛 시급으로 보여 주고 차액은 "인상 소급분"으로 따로 보여 줍니다. 2026년은 9월 합의라 2026.09가 기본입니다.</li>
+<li><b>임금 인상 소급분</b>: 급여 탭 "1년으로 보면" 아래 칸에 합계가 나오고, 연봉 예상에도 "아직 못 받은 돈"으로 더해집니다.</li>
+</ul>
+
+<h3>통상임금 소급분</h3>
+<p>두 번째 탭에 있습니다. 기간은 모두 <b>일한 달</b> 기준이고 급여는 다음 달 13일에 나옵니다("2025.2 지급분" = 2025.1 근무분).</p>
+<div style="overflow-x:auto"><table class="htab"><thead><tr><th>소송</th><th>일한 달</th><th>참고</th></tr></thead><tbody>
+<tr><td>1차 (처음 참여)</td><td>2020.1~2024.12</td><td>신수 시절 제외, 2021.5부터. 새 법리</td></tr>
+<tr><td>1차 추가 (공백 구간)</td><td>2023.10~2024.12</td><td>2026.10 제기. 옛 법리</td></tr>
+<tr><td>2차</td><td>2025.1~</td><td>기간이 늘면 "2차 소송 끝 달" 바꾸기</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>동아 (176시간)</b>: 통상시급 = (월 기본급 + 그 달 받은 상여) ÷ 176</li>
+<li><b>우신 (209시간)</b>: 통상시급 = (월 기본급 + 주휴 32h분 + 그 달 받은 상여) ÷ 209</li>
+<li>달마다 "판결 방식 급여 − 실제 받은 급여"를 더합니다. 판결 방식 시급이 지금 시급보다 낮은 달은 0원.</li>
+<li>"지연이자 같이 보기"를 켜면 급여일부터 오늘까지 연 6%로 어림한 이자가 더해집니다(판결 뒤 보통 12%).</li>
+<li>실제 금액은 판결과 회사 계산에 따라 달라질 수 있습니다. 법률 자문이 아닙니다.</li>
+</ul>
+
+<h3>백업과 불러오기</h3>
+<p>달력과 설정은 그 폰의 그 브라우저에만 저장됩니다. 많이 입력했으면 꼭 백업해 두세요.</p>
+<ol>
+<li>급여 탭 달력 아래 "💾 입력 내용 백업 · 불러오기"를 엽니다.</li>
+<li>"백업 코드 만들기" → "코드 복사" 또는 "공유하기" → 카톡 "나와의 채팅"에 보관.</li>
+<li>불러오기: 같은 곳에 코드(BUSCAL1: 로 시작)를 붙여 넣고 "불러오기".</li>
+</ol>
+
+<h3>그 밖에</h3>
+<ul>
+<li><b>결근·무급과 상여</b>: 그 달 기본급이 줄어든 만큼 상여도 줄어듭니다(유급 일수 ÷ 22). 연차·유급·쉼은 깎이지 않습니다.</li>
+<li><b>경기 방식</b>: 비교용. 경기 실제 시급(서울운수 1호봉 17,452원)이 기본으로 켜져 있습니다.</li>
+<li><b>명세서와 다를 때</b>: 이름과 사번을 가린 명세서 사진을 만든 사람에게 보내 주세요.</li>
+<li>자세한 계산 규칙은 이 화면 맨 아래 "계산 규칙과 한계"에 있습니다.</li>
+</ul>
+</div>
+</section>
 
 <section class="band" style="padding-top:0">
   <h2>계산 규칙과 한계</h2>
@@ -805,7 +897,7 @@ document.querySelectorAll('.rzf').forEach(e=>e.addEventListener('change',()=>{st
 
 function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));try{sessionStorage.setItem('busTab',t)}catch(e){}}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.tab);window.scrollTo({top:0});}));
-try{const t=sessionStorage.getItem('busTab');if(t==='sg')setTab('sg');}catch(e){}
+try{const t=sessionStorage.getItem('busTab');if(t==='sg'||t==='help')setTab(t);}catch(e){}
 {const g=document.getElementById('qGoSg');if(g)g.addEventListener('click',e=>{e.preventDefault();setTab('sg');setTimeout(()=>{const t=document.getElementById('sgCases');if(t)t.scrollIntoView({block:'start'});},30);});}
 function chipsOpen(o){const c=$('chips');c.classList.toggle('open',o);const m=c.querySelector('.more');m.textContent=o?'접기':'더보기';m.setAttribute('aria-expanded',String(o));try{localStorage.setItem('busChipsOpen',o?'1':'')}catch(e){}}
 try{if(localStorage.getItem('busChipsOpen'))chipsOpen(true);}catch(e){}
