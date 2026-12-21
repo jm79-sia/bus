@@ -253,7 +253,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.20-22 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.21-3 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button></nav>
 
@@ -269,7 +269,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <p class="qhn">바뀐 달과 새 휴무일·주휴일을 고르고 추가를 누르세요. 그 달 1일부터 새 요일로 계산합니다. 여러 번 바뀌었으면 여러 번 추가하면 됩니다.</p></details>
   <div class="qr"><span class="qn" id="qn3">3</span><label>근무 형태<small id="qFirstM"></small></label><div style="display:grid;gap:6px"><select id="qFix" aria-label="근무 형태"><option value="">오전·오후 번갈아</option><option value="am">오전만</option><option value="pm">오후만</option></select><label id="qFixFromL" style="font-size:12.5px;font-weight:400;color:var(--mute)">언제부터 (비우면 처음부터)<input id="qFixFrom" type="month" min="2020-01" max="2035-12" style="margin-top:3px"></label><div class="seg" id="qFirst" hidden><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div></div>
   <div class="qr"><span class="qn" id="qn4">4</span><label>통상임금 소송<small>참여한 것에 체크</small></label><span></span>
-    <div class="qsg"><label><input type="checkbox" data-k="c1"> 1차 (처음 참여)</label><label><input type="checkbox" data-k="c1a"> 1차 추가 (공백구간)</label><label><input type="checkbox" data-k="c2"> 2차</label></div></div>
+    <div class="qsg"><label><input type="checkbox" data-k="c1"> 1차 (처음 참여)</label><label><input type="checkbox" data-k="c1a"> 1차 추가 (공백구간)</label><label><input type="checkbox" data-k="c2"> 2차</label><label><input type="checkbox" data-k="c0"> 1차 전체 (2020~)</label></div></div>
   <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
   <p class="qfoot">더 정확하게 하려면: 연차·결근·추가근무·심야가 있던 날만 아래 달력에서 고치세요. 판결 방식(동아 176 / 우신 209)과 소송별 금액은 맨 위 <a href="#sgCases" id="qGoSg">통상임금 소급분·비교 탭</a>에 있습니다.</p>
 </div>
@@ -460,6 +460,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>해마다 인상률</b>: 설정 "연도별 임금 인상률 · 실제 반영 달"에서 그 해 인상률(%)만 적으면 2월분부터 자동 반영됩니다. 비우면 동결.</li>
 <li><b>늦게 합의된 해</b>: "실제 반영 달"에 오른 시급이 명세서에 처음 찍힌 근무 달을 넣으면, 그 전 달은 명세서와 같은 옛 시급으로 보여 주고 차액은 "인상 소급분"으로 따로 보여 줍니다. 2026년은 9월 합의라 2026.09가 기본입니다.</li>
 <li><b>임금 인상 소급분</b>: 급여 탭 "1년으로 보면" 아래 칸에 합계가 나오고, 연봉 예상에도 "아직 못 받은 돈"으로 더해집니다.</li>
+<li><b>입사 전 달</b>: 입사 연월을 넣으면 그 전 달은 급여 예상이 "입사 전"으로만 나오고, 1년 합계에서도 빠집니다. 월평균도 입사 후 개월 수로 나눕니다.</li>
 </ul>
 
 <h3>통상임금 소급분</h3>
@@ -468,6 +469,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <tr><td>1차 (처음 참여)</td><td>2020.1~2024.12</td><td>신수 시절 제외, 2021.5부터. 새 법리</td></tr>
 <tr><td>1차 추가 (공백 구간)</td><td>2023.10~2024.12</td><td>2026.10 제기. 옛 법리</td></tr>
 <tr><td>2차</td><td>2025.1~</td><td>기간이 늘면 "2차 소송 끝 달" 바꾸기</td></tr>
+<tr><td>1차 전체 기간</td><td>2020.1~2024.12</td><td>2020.2~2025.1 지급분. 신수 시절까지 넣은 1차 전체. 1차·1차 추가와 겹쳐서 체크하면 그 둘은 풀림(2차와는 같이 체크 가능)</td></tr>
 </tbody></table></div>
 <ul>
 <li><b>동아 (176시간)</b>: 통상시급 = (월 기본급 + 그 달 받은 상여) ÷ 176</li>
@@ -745,12 +747,16 @@ function renderOut(){
   const openD=[...document.querySelectorAll('#mdetail details')].map(d=>d.open);
   $('mdetail').innerHTML=['donga','woosin','gg'].map(k=>`<details class="md"><summary><span>${k==='gg'?'경기 공공버스 방식 (서울운수)':NAME[k]+' 방식'} <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r[k].L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr class="tot"><td>합계 (상여 따로 없음)</td><td class="n">${fmt(r[k].pay)}원</td></tr></tbody></table></details>`).join('')+`<p class="note">지금 방식 막대 = 급여 ${fmt(r.now.pay)}원 + 상여 월평균 ${fmt(r.now.S)}원.${S0.ggReal?'':' 경기 방식은 서울 시급으로 계산 중 (설정에서 경기 실제 시급 선택 가능).'}</p>`;
   document.querySelectorAll('#mdetail details').forEach((d,i)=>{if(openD[i])d.open=true;});
+  if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);if(Y*12+M<jy*12+jm-1){const msg=`입사(${jy}.${jm}) 전 달이라 급여가 없습니다.`;
+    $('total').innerHTML='입사 전';$('totNote').textContent=msg;$('lines').innerHTML='';$('bonus').hidden=true;$('bars').innerHTML=`<p class="note">${msg}</p>`;$('mdetail').innerHTML='';}}
 }
 
 function setSum(){const s=st.set;$('setSum').textContent=`${s.join?'입사 '+s.join.replace('-','.')+' · ':''}${hobAt(Y,M)}호봉 · 시급 ${fmt(wage())}원 · ${DOW[restFor(Y,M,1).rest]} 휴무 · ${DOW[restFor(Y,M,1).juhu]} 주휴${s.fix?` · ${s.fix==='am'?'오전만':'오후만'}${s.fixFrom?`(${s.fixFrom.replace('-','.')}~)`:''}`:''} · 야간 ${s.night==='23'?'2·3h':'1·2h'}`;}
 function renderYear(){
   const sy=Y,sm=M,yy=Y;let pay=0,bon=0,rows='',gapY=0;const tot={now:0,donga:0,woosin:0,gg:0};
+  const jk=st.set.join?(([a,b])=>a*12+b-1)(st.set.join.split('-').map(Number)):-1;let nM=0;
   for(let m=0;m<12;m++){
+    if(yy*12+m<jk){rows+=`<tr class="${m===sm?'cur':''}"><td>${m+1}월</td><td><small class="bs">입사 전</small></td></tr>`;continue;}nM++;
     Y=yy;M=m;const k=mk(),c=counts(),S0=readSet();
     const r={};for(const q of ['now','donga','woosin','gg'])r[q]=calc(q,c,S0);
     const rp=calc('now',c,readSet(true)),b=Math.round(bonusFor(yy,m,true)),bE=Math.round(bonusFor(yy,m));pay+=rp.pay;bon+=b;gapY+=(r.now.pay-rp.pay)+(bE-b);
@@ -762,20 +768,21 @@ function renderYear(){
   $('yTitle').textContent=`1년으로 보면 · ${yy}년`;{const e=$('cmpY');if(e)e.textContent=`${yy}년`;}
   $('yRows').innerHTML=rows+`<tr class="tot"><td>합계</td><td>${fmt(pay+bon)}<small class="bs">급여 ${fmt(pay)} · 상여 ${fmt(bon)}</small></td></tr>`;
   const yAll=pay+bon+gapY;$('yTotal').innerHTML=`${fmt(yAll)}<small>원</small>`;
-  $('yNote').textContent=`급여 ${fmt(pay)}원 + 상여 ${fmt(bon)}원`+(gapY>0?` + 인상 소급분 ${fmt(gapY)}원(아직 못 받은 돈)`:'')+` · 월평균 ${fmt(yAll/12)}원`;
+  $('yNote').textContent=`급여 ${fmt(pay)}원 + 상여 ${fmt(bon)}원`+(gapY>0?` + 인상 소급분 ${fmt(gapY)}원(아직 못 받은 돈)`:'')+(nM?` · 월평균 ${fmt(yAll/nM)}원`:'')+(nM&&nM<12?` (입사 후 ${nM}개월)`:'')+(nM?'':' · 입사 전 해');
   try{renderRz()}catch(e){}
   const mx=Math.max(...Object.values(tot));
+  if(!tot.now){$('yBars').innerHTML='<p class="note">입사 전 해라 비교할 금액이 없습니다.</p>';return;}
   $('yBars').innerHTML=['now','donga','woosin','gg'].map(k=>{const d=tot[k]-tot.now;return `<div class="cb"><span>${NAME[k]}</span><span class="tr"><i style="width:${(tot[k]/mx*100).toFixed(1)}%;background:${COL[k]}"></i></span><span class="v">${fmt(tot[k])}원${k==='now'?'<small>기준</small>':`<small style="color:${d>=0?'var(--green,#2e7d32)':'var(--red,#c62828)'}">${d>=0?'+':''}${fmt(d)}원 (${d>=0?'+':''}${(d/tot.now*100).toFixed(1)}%)</small>`}</span></div>`}).join('');
 }
 
 
 // 소급분
 function sgGet(){const s=st.set,o=s.sg||{};return {m:o.m||'donga',int:!!o.int,from:'2021-05',to:s.sg2to||'2026-01'};}
-function sgS0(){const S0=readSet();let t=0;if(M%2===0)for(const k of [1,2]){let yy=Y,mm=M-k;if(mm<0){mm+=12;yy--;}if(yy*12+mm>=2021*12+4)t+=bonusOK(yy,mm)*muF(yy,mm)*Math.round(wageAt(yy,mm)*176);}S0.bpaid=Math.round(t/2);return S0;}
-function sgSum(m,a,b){if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}a=Math.max(a,2020*12);const sy=Y,sm=M,td=new Date();let t=0,n=0,it=0;for(let k=a;k<=b&&k<2036*12;k++){Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),x=calc(m,c,S0),nw=calc('now',c,S0),d=x.R>nw.R?Math.max(0,x.pay-nw.pay-S0.bpaid):0;t+=d;n++;const pd=new Date(Y,M+1,13);if(d>0&&pd<td)it+=d*0.06*((td-pd)/864e5)/365;}Y=sy;M=sm;return {t,n,a,it};}
-function renderSgCases(m){const L=[['1차 소송 (처음 참여)',2021*12+4,2024*12+11,'2021.5~2024.12 · 그 전은 전 회사(신수) 기간이라 제외'],['1차 추가 소송 (공백구간)',2023*12+9,2024*12+11,'2023.10~2024.12 · 1차 원고에서 빠진 사람 · 구법리라 승소 불확실'],['2차 소송',2025*12,(()=>{const [y,m]=(st.set.sg2to||'2026-01').split('-').map(Number);return y*12+m-1;})(),`2025.1~${(st.set.sg2to||'2026-01').replace('-0','.').replace('-','.')} · 기간이 늘면 아래에서 끝 달 변경`]];
-  const K=['c1','c1a','c2'],pk=st.set.sgPick||[];let sum=0,cnt=0,isum=0;
-  $('sgCases').innerHTML=L.map(([nm,a,b,lb],i)=>{const r=sgSum(m,a,b),on=pk.includes(K[i]);if(on&&r.n){sum+=r.t;isum+=r.it;cnt++;}return `<tr><td><label class="pk"><input type="checkbox" class="sgPick" data-k="${K[i]}"${on?' checked':''}> ${nm}</label><small class="bs">${lb}${r.n&&r.a>a?` (입사 ${Math.floor(r.a/12)}.${r.a%12+1}부터)`:''}</small></td><td>${r.n?fmt(r.t):'-'}<small class="bs">${r.n?`${r.n}개월 · 이자 약 ${fmt(r.it)}`:'입사 전'}</small></td></tr>`;}).join('')
+function sgS0(all){const S0=readSet();let t=0;if(M%2===0)for(const k of [1,2]){let yy=Y,mm=M-k;if(mm<0){mm+=12;yy--;}if(yy*12+mm>=(all?2019*12:2021*12+4))t+=bonusOK(yy,mm)*muF(yy,mm)*Math.round(wageAt(yy,mm)*176);}S0.bpaid=Math.round(t/2);return S0;}
+function sgSum(m,a,b,all){if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}a=Math.max(a,2020*12);const sy=Y,sm=M,td=new Date();let t=0,n=0,it=0;for(let k=a;k<=b&&k<2036*12;k++){Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(all),x=calc(m,c,S0),nw=calc('now',c,S0),d=x.R>nw.R?Math.max(0,x.pay-nw.pay-S0.bpaid):0;t+=d;n++;const pd=new Date(Y,M+1,13);if(d>0&&pd<td)it+=d*0.06*((td-pd)/864e5)/365;}Y=sy;M=sm;return {t,n,a,it};}
+function renderSgCases(m){const L=[['1차 소송 (처음 참여)',2021*12+4,2024*12+11,'2021.5~2024.12 · 그 전은 전 회사(신수) 기간이라 제외'],['1차 추가 소송 (공백구간)',2023*12+9,2024*12+11,'2023.10~2024.12 · 1차 원고에서 빠진 사람 · 구법리라 승소 불확실'],['2차 소송',2025*12,(()=>{const [y,m]=(st.set.sg2to||'2026-01').split('-').map(Number);return y*12+m-1;})(),`2025.1~${(st.set.sg2to||'2026-01').replace('-0','.').replace('-','.')} · 기간이 늘면 아래에서 끝 달 변경`],['1차 소송 전체 기간',2020*12,2024*12+11,'2020.1~2024.12 근무분 (2020.2~2025.1 지급분) · 신수 시절도 넣은 1차 전체 · 1차·1차 추가와 겹쳐서 체크하면 그 둘은 풀림 (2차와는 같이 체크 가능)']];
+  const K=['c1','c1a','c2','c0'],pk=st.set.sgPick||[];let sum=0,cnt=0,isum=0;
+  $('sgCases').innerHTML=L.map(([nm,a,b,lb],i)=>{const r=sgSum(m,a,b,K[i]==='c0'),on=pk.includes(K[i]);if(on&&r.n){sum+=r.t;isum+=r.it;cnt++;}return `<tr><td><label class="pk"><input type="checkbox" class="sgPick" data-k="${K[i]}"${on?' checked':''}> ${nm}</label><small class="bs">${lb}${r.n&&r.a>a?` (입사 ${Math.floor(r.a/12)}.${r.a%12+1}부터)`:''}</small></td><td>${r.n?fmt(r.t):'-'}<small class="bs">${r.n?`${r.n}개월 · 이자 약 ${fmt(r.it)}`:'입사 전'}</small></td></tr>`;}).join('')
    +(window.sgPickSum=sum,'')+`<tr class="tot"><td>내가 참여한 소송 합계<small class="bs">${cnt?'체크한 소송만 더함':'참여한 소송에 체크하세요'}</small></td><td>${fmt(sum)}<small class="bs">${cnt?`이자 약 ${fmt(isum)} → 이자 포함 ${fmt(sum+isum)}`:''}</small></td></tr>`;}
 function renderSg(){
   const g=sgGet();$('sg2To').value=st.set.sg2to||'2026-01';$('sgM').value=g.m;$('sgInt').checked=!!g.int;
@@ -796,7 +803,7 @@ function renderSg(){
   syncQS();
   $('sgRows').innerHTML=Object.keys(by).map(y=>`<tr><td>${y}년</td><td>${fmt(by[y].s)}<small class="bs">${by[y].n}개월 · 월평균 ${fmt(by[y].s/by[y].n)}</small></td></tr>`).join('')+(n?`<tr class="tot"><td>합계</td><td>${fmt(tot)}</td></tr>`:'');
 }
-$('sgCases').addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('sgPick'))return;let pk=(st.set.sgPick||[]).filter(k=>k!==t.dataset.k);if(t.checked){pk.push(t.dataset.k);if(t.dataset.k==='c1')pk=pk.filter(k=>k!=='c1a');if(t.dataset.k==='c1a')pk=pk.filter(k=>k!=='c1');}st.set.sgPick=pk;save();renderSg();});
+$('sgCases').addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('sgPick'))return;let pk=(st.set.sgPick||[]).filter(k=>k!==t.dataset.k);if(t.checked){pk.push(t.dataset.k);if(t.dataset.k==='c1')pk=pk.filter(k=>k!=='c1a');if(t.dataset.k==='c1a')pk=pk.filter(k=>k!=='c1');if(t.dataset.k==='c0')pk=pk.filter(k=>k!=='c1'&&k!=='c1a');else if(t.dataset.k!=='c2')pk=pk.filter(k=>k!=='c0');}st.set.sgPick=pk;save();renderSg();});
 $('sg2To').addEventListener('change',e=>{if(e.target.value){st.set.sg2to=e.target.value;save();renderSg();}});
 for(const id of ['sgM','sgInt'])$(id).addEventListener('change',()=>{st.set.sg={m:$('sgM').value,int:$('sgInt').checked};save();renderSg();});
 
@@ -827,7 +834,7 @@ $('qhJ').addEventListener('change',e=>{if(e.target.value===$('qhR').value)$('qhR
 $('qhAdd').addEventListener('click',()=>{const m=$('qhM').value;if(!m){toast('바뀐 달을 먼저 고르세요');return;}const r=+$('qhR').value,j=+$('qhJ').value;if(r===j){toast('휴무일과 주휴일은 다른 요일이어야 합니다');return;}const from=m+'-01';st.set.hist=(st.set.hist||[]).filter(h=>h.from!==from);st.set.hist.push({from,rest:r,juhu:j});st.set.restOk=true;save();render();toast(`${m.replace('-','.')}부터 ${DOW[r]} 휴무 · ${DOW[j]} 주휴로 계산합니다`);});
 $('qHist').addEventListener('click',e=>{const b=e.target.closest('[data-qdel]');if(!b)return;st.set.hist=(st.set.hist||[]).filter(h=>h.from!==b.dataset.qdel);save();render();});
 $('qFirst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=$('first').querySelector(`[data-v="${b.dataset.v}"]`);if(o)o.click();});
-document.querySelector('.qsg').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;let pk=(st.set.sgPick||[]).filter(k=>k!==t.dataset.k);if(t.checked){pk.push(t.dataset.k);if(t.dataset.k==='c1')pk=pk.filter(k=>k!=='c1a');if(t.dataset.k==='c1a')pk=pk.filter(k=>k!=='c1');}st.set.sgPick=pk;save();renderSg();});
+document.querySelector('.qsg').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;let pk=(st.set.sgPick||[]).filter(k=>k!==t.dataset.k);if(t.checked){pk.push(t.dataset.k);if(t.dataset.k==='c1')pk=pk.filter(k=>k!=='c1a');if(t.dataset.k==='c1a')pk=pk.filter(k=>k!=='c1');if(t.dataset.k==='c0')pk=pk.filter(k=>k!=='c1'&&k!=='c1a');else if(t.dataset.k!=='c2')pk=pk.filter(k=>k!=='c0');}st.set.sgPick=pk;save();renderSg();});
 // 운행 메모
 function memoOf(d){const m=monR().memo;return m&&m[d];}
 let memoDay=0,logOpen=null;
