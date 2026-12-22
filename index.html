@@ -256,6 +256,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .mpm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .mpm button{min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:15px;color:inherit}
 .mpm button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mpm button[aria-pressed="true"] .edot{color:#fff}
 [hidden]{display:none!important}
 .day.pre{opacity:.3}.day.pre .t{font-size:11px;color:var(--mute)}.day.pre.trd{opacity:1}.day.pre.trd .t{font-size:13px;font-weight:700;color:#fff;background:#3d7fa0;border-radius:6px;padding:0 4px}
 </style>
@@ -263,7 +264,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-2 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-3 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button></nav>
 
@@ -326,7 +327,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <button type="button" class="mt" id="mtBtn" aria-expanded="false" aria-controls="mPanel" title="눌러서 연월 바로 고르기"><b id="mtitle"></b><span class="mtc" aria-hidden="true">▾</span></button>
     <button type="button" id="next" aria-label="다음 달">›</button>
   </div>
-  <div id="mPanel" class="mpanel" hidden><div class="mpy"><button type="button" data-dy="-1" aria-label="이전 해">‹</button><select id="mpYear" aria-label="연도"></select><button type="button" data-dy="1" aria-label="다음 해">›</button></div><div class="mpm" id="mpMon"></div></div>
+  <div id="mPanel" class="mpanel" hidden><div class="mpy"><button type="button" data-dy="-1" aria-label="이전 해">‹</button><select id="mpYear" aria-label="연도"></select><button type="button" data-dy="1" aria-label="다음 해">›</button></div><div class="mpm" id="mpMon"></div><p class="note" style="margin:6px 0 0;font-size:13px"><span style="color:var(--blue)">●</span> 달력에 직접 입력한 달</p></div>
     <div class="chips" role="group" aria-label="칠할 근무 종류" id="chips">
       <button type="button" class="chip" data-p="am"><i class="s-am" style="background:var(--blue)"></i>오전</button>
       <button type="button" class="chip" data-p="pm"><i style="background:var(--amber)"></i>오후</button>
@@ -473,7 +474,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>기타 수당</b>: 반 쉬프트처럼 버튼에 없는 수당은 그 달 설정의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
 <li><b>상여 매월 지급</b>: 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
 <li><b>입사 전 날짜</b>: 입사 연월과 입사일을 넣으면 그 전 날짜는 흐리게 "입사 전"으로만 보이고 누를 수 없으며 계산에서 빠집니다. 입사 달은 입사일부터 일한 날만 기본급에 들어가고, 만근이 아니라 무사고 포상금은 없습니다.</li>
-<li><b>달 이동</b>: ‹ › 로 한 달씩, 달력 제목(○년 ○월)을 누르면 연도와 월을 고르는 칸이 열려 바로 갑니다(휴대폰·컴퓨터 모두). 공휴일은 2020~2035년이 들어 있습니다.</li>
+<li><b>달 이동</b>: ‹ › 로 한 달씩, 달력 제목(○년 ○월)을 누르면 연도와 월을 고르는 칸이 열려 바로 갑니다(휴대폰·컴퓨터 모두). 달력에 직접 입력한 달은 제목과 월 버튼에 <span style="color:var(--blue)">●</span>이, 그런 달이 있는 해는 연도 목록에 ●이 붙습니다. 공휴일은 2020~2035년이 들어 있습니다.</li>
 </ul>
 
 <h3>시급과 임금 인상률</h3>
@@ -730,7 +731,7 @@ function readSet(paid){
 }
 
 function renderCal(){
-  $('mtitle').textContent=`${Y}년 ${M+1}월`;if(!$('mPanel').hidden)mpFill();
+  $('mtitle').innerHTML=`${Y}년 ${M+1}월${monEd(Y,M)?'<i class="edot" title="근무를 입력한 달" aria-label="입력함">●</i>':''}`;if(!$('mPanel').hidden)mpFill();
   const n=ndays(),first=new Date(Y,M,1).getDay(),auto=autoShift();
   $('dowrow').innerHTML=DOW.map((x,i)=>`<div class="dow${i===0?' sun':''}">${x}</div>`).join('');
   let h='';
@@ -1018,7 +1019,8 @@ $('carry').addEventListener('input',e=>{const v=parseFloat(e.target.value),m=mon
 $('clear').addEventListener('click',()=>{const m=mon();m.d={};m.hol={};m.carry=0;delete m.carryAmt;render();toast('이 달을 처음 상태로 되돌렸습니다');});
 $('prev').addEventListener('click',()=>{M--;if(M<0){M=11;Y--;}syncWage();render();});
 $('next').addEventListener('click',()=>{M++;if(M>11){M=0;Y++;}syncWage();render();});
-function mpFill(y){const ys=$('mpYear');if(!ys.options.length)for(let k=2015;k<=2035;k++)ys.add(new Option(k+'년',k));ys.value=y||Y;const sy=+ys.value;$('mpMon').innerHTML=Array.from({length:12},(_,i)=>`<button type="button" data-m="${i}" aria-pressed="${sy===Y&&i===M}">${i+1}월</button>`).join('');}
+function monEd(y,m){const mm=st.m[`${y}-${pad(m+1)}`];return !!mm&&!!(Object.keys(mm.d||{}).length||Object.keys(mm.hol||{}).length||mm.carry||mm.carryAmt||mm.edu||mm.ann||mm.eduAmt||mm.annAmt||mm.trnAmt||mm.etcAmt||mm.bgW||isFirstSet(mm));}
+function mpFill(y){const ys=$('mpYear');if(!ys.options.length)for(let k=2015;k<=2035;k++)ys.add(new Option(k+'년',k));for(const op of ys.options){const k=+op.value,on=Array.from({length:12},(_,i)=>monEd(k,i)).some(Boolean);op.textContent=k+'년'+(on?' ●':'');}ys.value=y||Y;const sy=+ys.value;$('mpMon').innerHTML=Array.from({length:12},(_,i)=>`<button type="button" data-m="${i}" aria-pressed="${sy===Y&&i===M}">${i+1}월${monEd(sy,i)?'<i class="edot" aria-label="입력함">●</i>':''}</button>`).join('');}
 function mpOpen(on){$('mPanel').hidden=!on;$('mtBtn').setAttribute('aria-expanded',String(on));if(on)mpFill();}
 $('yrsBox').addEventListener('toggle',()=>{try{renderYears()}catch(e){}});
 $('yrsRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-yy]');if(!tr)return;Y=+tr.dataset.yy;syncWage();render();});
