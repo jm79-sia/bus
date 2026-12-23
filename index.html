@@ -84,8 +84,8 @@ body:not([data-tab="help"]) .t-help{display:none!important}
 .rz2{padding:6px 0;border-bottom:1px solid var(--rule)}.rzh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-bottom:4px}.rzh small{color:var(--mute);font-size:.85em}.rzg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rzc{display:grid!important;gap:3px;font-size:.8em;color:var(--mute)}.rzc input{width:100%!important;min-width:0;box-sizing:border-box;height:40px!important;min-height:40px!important;margin:0!important;padding:0 9px!important;border:1px solid var(--rule)!important;border-radius:10px!important;background:var(--bg)!important;color:var(--ink)!important;font:inherit!important;font-size:15px!important;text-align:left!important;-webkit-appearance:none;appearance:none}.rzc input:disabled{opacity:.55}.rzc input::-webkit-date-and-time-value{text-align:left}
 #chips:not(.open) .chip.x{display:none}#chips .chip.more{font-weight:700;color:var(--blue)}
 #qsHead{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.qchev{flex:none;width:12px;height:12px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(225deg);margin:6px 6px 0}
-.qs.closed .qchev{transform:rotate(45deg);margin-top:-4px}
+.qchev{flex:none;font-size:13.5px;font-weight:500;color:var(--blue);white-space:nowrap;letter-spacing:0;margin-right:2px}.qchev::after{content:"접기 ▴"}
+.qs.closed .qchev::after{content:"펼치기 ▾"}
 .qs.closed>*:not(#qsHead):not(.qres){display:none!important}
 .qs.closed #qsHead{margin-bottom:10px}
 .chint .mub{margin:6px 6px 0 0;padding:6px 10px;border-radius:8px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit;font-size:.92em}
@@ -151,8 +151,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .md summary{list-style:none;justify-content:space-between;gap:6px}
 .md summary::-webkit-details-marker{display:none}
 .md summary{flex-wrap:nowrap!important;padding-right:2px}
-.md summary::after,.ymon summary::after,.bk summary::after{content:"";flex:none;margin-left:auto;margin-right:4px;width:9px;height:9px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:translateY(-3px) rotate(45deg);transition:transform .15s}
-.md[open] summary::after,.ymon[open] summary::after,.bk[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+.md summary::after,.ymon summary::after,.bk summary::after{content:"펼치기 ▾";flex:none;margin-left:auto;margin-right:2px;font-size:13.5px;font-weight:500;color:var(--blue);white-space:nowrap;letter-spacing:0}
+.md[open] summary::after,.ymon[open] summary::after,.bk[open] summary::after{content:"접기 ▴"}
 .bk summary{list-style:none;display:flex;align-items:center;gap:8px}
 .bk summary::-webkit-details-marker{display:none}
 .ymon summary{flex-wrap:nowrap!important}
@@ -282,7 +282,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-11 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-16 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
 
@@ -333,8 +333,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <label class="chk"><input type="checkbox" id="nosafe"><span>이번 달 무사고 (만근 시 21만 원)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">이번 달만 바뀝니다. 사고 난 달만 체크를 끄세요.</small></span></label>
     <label class="chk"><input type="checkbox" id="bm"><span>상여 매월 지급 (기본급의 50%)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사만 켜세요. 1년 금액은 같습니다.</small></span></label>
     <label class="chk"><input type="checkbox" id="myIn">명절수당도 통상임금에 포함</label>
-    <label class="chk"><input type="checkbox" id="ggReal">경기 방식은 경기 실제 시급으로</label>
-    <div class="r"><label for="ggWage">경기 실제 시급 (원)<small>서울운수 1호봉 17,452원 (2026년 3.2% 인상 반영, 인상 전 16,911원 · 상여 포함). 무사고 6만 원</small><small id="ggWarn" style="color:var(--amber);font-weight:700;display:none"></small></label><input id="ggWage" type="number" inputmode="numeric" min="0" step="1"></div>
   </details>
   <div class="row2 firstrow"><span style="font-size:15px;font-weight:700">이 달 첫 근무 주</span>
     <div class="seg" id="first"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div>
@@ -450,7 +448,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <p class="note" style="margin-bottom:8px">지금 방식과 판결 방식(동아 176 · 우신 209 · 경기)을 같은 달력으로 비교합니다. 비교할 달은 급여 탭 달력에서 고르세요.</p>
   <h2 style="font-size:19px">한 달로 보면 <span class="ym" id="cmpYM"></span></h2>
   <p class="note">같은 달력으로 계산한 월 금액입니다. 상여를 매달 녹인 기준이라 지금 방식에도 상여 월평균을 더했습니다. 명절수당은 지금 방식에만 있는 달에 넣었습니다.</p>
-  <p class="note" id="ggWarn2" style="color:var(--amber);font-weight:700;display:none"></p>
+  <p class="note" id="ggWarn2" style="color:var(--teal);font-weight:600;display:none"></p>
   <div class="bars" id="bars"></div>
   <div id="mdetail"></div>
   <h2 style="font-size:19px">1년으로 보면 <span class="ym" id="cmpY"></span></h2>
@@ -558,7 +556,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <ul>
 <li><b>결근·무급과 상여</b>: 그 달 기본급이 줄어든 만큼 상여도 줄어듭니다(유급 일수 ÷ 22). 연차·유급·강집은 깎이지 않습니다.</li>
 <li><b>방식별 계산식</b>: 두 번째 탭 막대 아래에서 지금·동아·우신·경기 방식을 펼치면 항목별 계산식이 나옵니다. 지금 방식은 상여를 월평균으로 더한 금액이라 막대와 같습니다.</li>
-<li><b>경기 방식</b>: 비교용. 경기 실제 시급(서울운수 1호봉 17,452원)이 기본으로 켜져 있습니다.</li>
+<li><b>경기 방식</b>: 비교용. 2026년 경기 호봉표(3.2% 인상 적용 예상표: 2호봉 17,601 · 3호봉 17,751 · 4호봉 17,900 … 13호봉 19,158원)에서 달마다 내 호봉과 같은 호봉 시급을 씁니다. 13호봉 넘으면 13호봉 값. 다른 해는 경기 인상률(2026 3.2% · 2025 8.5% · 2024 7% · 2023 4%)로 호봉표 전체를 거꾸로 추정합니다. 1호봉: 2025 16,911 · 2024 약 15,586 · 2023 약 14,566 · 2022 약 14,006원. 2021년 이전은 확인 안 됨이라 비교하지 않습니다. 2027년 이후는 2026년 값을 씁니다. 무사고 6만 원, 명절수당·심야 없음.</li>
 <li><b>명세서와 다를 때</b>: 이름과 사번을 가린 명세서 사진을 만든 사람에게 보내 주세요.</li>
 <li>자세한 계산 규칙은 이 화면 맨 아래 "계산 규칙과 한계"에 있습니다.</li>
 </ul>
@@ -764,13 +762,20 @@ function calc(m,c,S0){
   const my=MYEONG[mk()];
   if(seoul&&my&&!(m!=='now'&&S0.myIn))L.push(['명절수당',my[1],`${my[0]}이 든 달`]);
   const pay=L.reduce((a,l)=>a+l[1],0);
-  return {R,L,pay,S,month:pay+(m==='now'?S:0)};
+  return {R,L,pay,S,month:pay+(m==='now'?S:0),na:ggR&&!S0.ggWage};
 }
 
+// 경기 공공버스 1호봉 시급 (해마다 인상률로 거꾸로 추정: 2026 3.2% · 2025 8.5% · 2024 7% · 2023 4%). 2021년 이전은 확인 안 됨
+const GG1={2022:14006,2023:14566,2024:15586,2025:16911,2026:17452};
+// 경기 공공버스 2026 호봉표 (3.2% 인상 적용 예상표, 동료 공유). 다른 해는 1호봉 비율로 맞춤
+const GGH={1:17452,2:17601,3:17751,4:17900,5:18050,6:18200,7:18337,8:18473,9:18611,10:18747,11:18886,12:19022,13:19158};
+const ggHob=()=>Math.min(13,Math.max(1,parseInt(hobAt(Y,M))||1));
+function ggEst(b){if(b!==17452&&b!==16911)return b;if(Y<2022)return 0;const g=GG1[Math.min(Y,2026)];return Math.round(GGH[ggHob()]*g/17452);}
+const ggNA=S0=>S0.ggReal&&!S0.ggWage;
 function readSet(paid){
   const s=st.set;
   const mr=monR(),pw=paidW(Y,M);
-  return {wage:paid?paidW(Y,M):wage(),night:s.night,edu:+mr.eduAmt>0?+mr.eduAmt/pw:(+mr.edu||0),ann:+mr.annAmt>0?+mr.annAmt/(8*pw):(+mr.ann||0),trn:+mr.trnAmt||0,etc:+mr.etcAmt||0,bgW:+mr.bgW>0?+mr.bgW:bgWDef(),nosafe:monR().ns!=null?!!monR().ns:!!s.nosafe,myIn:!!s.myIn,ggReal:!!s.ggReal,ggWage:+s.ggWage||17452};
+  return {wage:paid?paidW(Y,M):wage(),night:s.night,edu:+mr.eduAmt>0?+mr.eduAmt/pw:(+mr.edu||0),ann:+mr.annAmt>0?+mr.annAmt/(8*pw):(+mr.ann||0),trn:+mr.trnAmt||0,etc:+mr.etcAmt||0,bgW:+mr.bgW>0?+mr.bgW:bgWDef(),nosafe:monR().ns!=null?!!monR().ns:!!s.nosafe,myIn:!!s.myIn,ggReal:true,ggWage:ggEst(17452)};
 }
 
 function renderCal(){
@@ -830,12 +835,12 @@ function renderOut(){
     const amt=bonusFor(Y,M,true),amtE=bonusFor(Y,M),bg=Math.round(amtE-amt);
     e.hidden=false;if(!amt){e.innerHTML=`이번 달은 상여 나오는 달이지만 <b>${p[1][1]+1}~${p[0][1]+1}월분은 입사 6개월 전이라 상여가 없습니다</b>.<br><small>입사 6개월이 지난 달분부터 나와서, 첫 상여는 보통 입사 7~8개월째에 받습니다</small>`;}else e.innerHTML=`이번 달은 <b>상여 나오는 달</b>입니다 (${M+1}월 말 지급). 예상 상여 <b>${fmt(amt)}원</b>${bg>0&&!rzGot(perOf(p[0][0]*12+p[0][1]))?` (인상 반영하면 ${fmt(amtE)}원, 차액 ${fmt(bg)}원은 인상 소급분)`:''}<br><small>${p[1][1]+1}~${p[0][1]+1}월 월기본급 합 ÷ 2 (만근 기준). 급여와 따로 지급. 입사 6개월이 지난 날부터 쌓여서(중간에 들어오면 그달은 날짜만큼만), 첫 상여는 보통 입사 7~8개월째에 받습니다</small>`;}
     else e.hidden=true;}
-  {const on=S0.ggReal&&hobAt(Y,M)!=='1'&&(S0.ggWage===17452||S0.ggWage===16911),msg=`지금 ${hobAt(Y,M)}호봉인데 경기 시급은 1호봉 값입니다. 같은 호봉 경기 시급을 설정에 넣어야 같은 호봉 비교가 됩니다.`;
-    for(const id of ['ggWarn','ggWarn2']){const w=$(id);w.style.display=on?'block':'none';if(on)w.textContent=msg;}}
-  const mx=Math.max(...Object.values(r).map(x=>x.month));
-  $('bars').innerHTML=['now','donga','woosin','gg'].map(k=>`<div class="cb"><span>${NAME[k]}<small>시급 ${fmt(r[k].R)}원</small></span><span class="tr"><i style="width:${(r[k].month/mx*100).toFixed(1)}%;background:${COL[k]}"></i></span><span class="v">${fmt(r[k].month)}원</span></div>`).join('');
+  {const df=true,na=ggNA(S0),g1=GG1[Math.min(Y,2026)],h=hobAt(Y,M),on=true,msg=na?`${Y}년 경기 시급은 확인 안 됨 (인상률은 2023년부터만 찾음). 이 해는 경기 방식을 비교하지 않습니다.`:`경기 시급: ${Y}년 ${ggHob()}호봉 ${Y>=2026?'':'약 '}${fmt(S0.ggWage)}원 (2026년 경기 호봉표${Y<2026?'를 그해 인상률로 거꾸로 맞춘 추정':Y>2026?' · 2027년 이후 인상은 미정':''}).`;
+    for(const id of ['ggWarn2']){const w=$(id);w.style.display=on?'block':'none';if(on)w.textContent=msg;}}
+  const mx=Math.max(...Object.values(r).filter(x=>!x.na).map(x=>x.month));
+  $('bars').innerHTML=['now','donga','woosin','gg'].map(k=>r[k].na?`<div class="cb"><span>${NAME[k]}<small>시급 확인 안 됨</small></span><span class="tr"></span><span class="v"><small>확인 안 됨</small></span></div>`:`<div class="cb"><span>${NAME[k]}<small>시급 ${fmt(r[k].R)}원</small></span><span class="tr"><i style="width:${(r[k].month/mx*100).toFixed(1)}%;background:${COL[k]}"></i></span><span class="v">${fmt(r[k].month)}원</span></div>`).join('');
   const openD=[...document.querySelectorAll('#mdetail details')].map(d=>d.open);
-  $('mdetail').innerHTML=`<details class="md"><summary><span>지금 방식 <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r.now.L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr><td>상여 (월평균)<small>두 달마다 나오는 상여(월기본급의 50%)를 한 달로 나눔</small></td><td class="n">${fmt(r.now.S)}원</td></tr><tr class="tot"><td>합계 (상여 월평균 포함)</td><td class="n">${fmt(r.now.month)}원</td></tr></tbody></table><p class="note">오른 시급(${fmt(r.now.R)}원) 기준이라 인상이 늦게 반영된 달은 급여 탭(명세서 시급)과 다를 수 있습니다.</p></details>`+['donga','woosin','gg'].map(k=>`<details class="md"><summary><span>${k==='gg'?'경기 공공버스 방식 (서울운수)':NAME[k]+' 방식'} <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r[k].L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr class="tot"><td>합계 (상여 따로 없음)</td><td class="n">${fmt(r[k].pay)}원</td></tr></tbody></table></details>`).join('')+`<p class="note">지금 방식 막대 = 급여 ${fmt(r.now.pay)}원 + 상여 월평균 ${fmt(r.now.S)}원.${S0.ggReal?'':' 경기 방식은 서울 시급으로 계산 중 (설정에서 경기 실제 시급 선택 가능).'}</p>`;
+  $('mdetail').innerHTML=`<details class="md"><summary><span>지금 방식 <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r.now.L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr><td>상여 (월평균)<small>두 달마다 나오는 상여(월기본급의 50%)를 한 달로 나눔</small></td><td class="n">${fmt(r.now.S)}원</td></tr><tr class="tot"><td>합계 (상여 월평균 포함)</td><td class="n">${fmt(r.now.month)}원</td></tr></tbody></table><p class="note">오른 시급(${fmt(r.now.R)}원) 기준이라 인상이 늦게 반영된 달은 급여 탭(명세서 시급)과 다를 수 있습니다.</p></details>`+['donga','woosin','gg'].filter(k=>!r[k].na).map(k=>`<details class="md"><summary><span>${k==='gg'?'경기 공공버스 방식 (서울운수)':NAME[k]+' 방식'} <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r[k].L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr class="tot"><td>합계 (상여 따로 없음)</td><td class="n">${fmt(r[k].pay)}원</td></tr></tbody></table></details>`).join('')+`<p class="note">지금 방식 막대 = 급여 ${fmt(r.now.pay)}원 + 상여 월평균 ${fmt(r.now.S)}원.</p>`;
   document.querySelectorAll('#mdetail details').forEach((d,i)=>{if(openD[i])d.open=true;});
   if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);if(Y*12+M<jy*12+jm-1){const msg=`입사(${jy}.${jm}) 전 달이라 급여가 없습니다.`;
     const ta=+monR().trnAmt||0;if(ta){$('total').innerHTML=`${fmt(ta)}<small>원</small>`;$('totNote').textContent=`입사(${jy}.${jm}) 전 견습 기간이라 견습수당만 들어갑니다.`;$('lines').innerHTML=`<tr><td>견습수당<small>입력한 금액</small></td><td class="n">${fmt(ta)}원</td></tr><tr class="tot"><td>합계 (세전)</td><td class="n">${fmt(ta)}원</td></tr>`;}else{$('total').innerHTML='입사 전';$('totNote').textContent=msg;$('lines').innerHTML='';}$('bonus').hidden=true;$('bars').innerHTML=`<p class="note">${msg}</p>`;$('mdetail').innerHTML='';}}
@@ -849,14 +854,14 @@ function renderYears(){const box=$('yrsBox');if(!box||!box.open)return;const now
   for(let yy=y0;yy<=y1;yy++){const r=yearSum(yy),T=r.pay+r.bon+r.gap;rows+=`<tr class="${yy===Y?'cur':''}" data-yy="${yy}" style="cursor:pointer"><td>${yy}년${r.nM&&r.nM<12?`<small class="bs">입사 후 ${r.nM}개월</small>`:''}${yy===now?'<small class="bs">남은 달은 예상</small>':''}${yy>now?'<small class="bs">예상</small>':''}</td><td>${r.nM||r.pay?fmt(T):'<small class="bs">입사 전</small>'}${r.nM?`<small class="bs">급여 ${fmt(r.pay)}</small><small class="bs">상여 ${fmt(r.bon)}</small>${r.gap>0?`<small class="bs">인상 소급분 ${fmt(r.gap)}</small>`:''}`:''}</td></tr>`;}
   $('yrsRows').innerHTML=rows;}
 function renderYear(){
-  const sy=Y,sm=M,yy=Y;let pay=0,bon=0,rows='',gapY=0,gapR=0;const tot={now:0,donga:0,woosin:0,gg:0};
+  const sy=Y,sm=M,yy=Y;let pay=0,bon=0,rows='',gapY=0,gapR=0;const tot={now:0,donga:0,woosin:0,gg:0};let ggN=0;
   const jk=st.set.join?(([a,b])=>a*12+b-1)(st.set.join.split('-').map(Number)):-1;let nM=0;
   for(let m=0;m<12;m++){
     if(yy*12+m<jk){const ta=+((st.m[`${yy}-${pad(m+1)}`]||{}).trnAmt)||0;if(ta){pay+=ta;for(const q in tot)tot[q]+=ta;}rows+=`<tr class="${m===sm?'cur':''}"><td>${m+1}월</td><td>${ta?fmt(ta)+'<small class="bs">입사 전 · 견습수당</small>':'<small class="bs">입사 전</small>'}</td></tr>`;continue;}nM++;
     Y=yy;M=m;const k=mk(),c=counts(),S0=readSet();
     const r={};for(const q of ['now','donga','woosin','gg'])r[q]=calc(q,c,S0);
     const rp=calc('now',c,readSet(true)),bp=m+1>11?[yy+1,0]:[yy,m+1],BM=!!st.set.bm,b=BM?Math.round(bonusFor(yy,m,true)):m%2?Math.round(bonusFor(bp[0],bp[1],true)):0,bE=BM?Math.round(bonusFor(yy,m)):m%2?Math.round(bonusFor(bp[0],bp[1])):0;pay+=rp.pay;bon+=b;{const gg=(r.now.pay-rp.pay)+(bE-b);if(rzGot(perOf(yy*12+m)))gapR+=gg;else gapY+=gg;}
-    tot.now+=r.now.pay+bE;tot.donga+=r.donga.pay;tot.woosin+=r.woosin.pay;tot.gg+=r.gg.pay;
+    tot.now+=r.now.pay+bE;tot.donga+=r.donga.pay;tot.woosin+=r.woosin.pay;tot.gg+=r.gg.pay;if(r.gg.na)ggN=1;
     const ed=monEd(yy,m);
     rows+=`<tr class="${m===sm?'cur':''}"><td>${m+1}월${ed?'<i class="edot" aria-label="입력함">●</i>':''}</td><td>${fmt(rp.pay+b)}<small class="bs">급여 ${fmt(rp.pay)}</small>${b?`<small class="bs">상여 ${fmt(b)} (${BM?'급여와 같이':bp[1]+1+'월 말 지급'})</small>`:''}</td></tr>`;
   }
@@ -866,9 +871,9 @@ function renderYear(){
   const yAll=pay+bon+gapY+gapR;$('yTotal').innerHTML=`${fmt(yAll)}<small>원</small>`;
   $('yNote').textContent=`급여 ${fmt(pay)}원 + 상여 ${fmt(bon)}원`+(gapY>0?` + 인상 소급분 ${fmt(gapY)}원(아직 못 받은 돈)`:'')+(gapR>0?` + 인상 소급분 ${fmt(gapR)}원(받음)`:'')+(nM?` · 월평균 ${fmt(yAll/nM)}원`:'')+(nM&&nM<12?` (입사 후 ${nM}개월)`:'')+(nM?'':' · 입사 전 해');
   try{renderRz()}catch(e){}try{renderYears()}catch(e){}
-  const mx=Math.max(...Object.values(tot));
+  if(ggN)tot.gg=0;const mx=Math.max(...Object.values(tot));
   if(!tot.now){$('yBars').innerHTML='<p class="note">입사 전 해라 비교할 금액이 없습니다.</p>';return;}
-  $('yBars').innerHTML=['now','donga','woosin','gg'].map(k=>{const d=tot[k]-tot.now;return `<div class="cb"><span>${NAME[k]}</span><span class="tr"><i style="width:${(tot[k]/mx*100).toFixed(1)}%;background:${COL[k]}"></i></span><span class="v">${fmt(tot[k])}원${k==='now'?'<small>기준</small>':`<small style="color:${d>=0?'var(--green,#2e7d32)':'var(--red,#c62828)'}">${d>=0?'+':''}${fmt(d)}원 (${d>=0?'+':''}${(d/tot.now*100).toFixed(1)}%)</small>`}</span></div>`}).join('');
+  $('yBars').innerHTML=['now','donga','woosin','gg'].map(k=>{const d=tot[k]-tot.now;if(k==='gg'&&ggN)return `<div class="cb"><span>${NAME[k]}</span><span class="tr"></span><span class="v"><small>확인 안 됨<br>(${yy}년 경기 시급)</small></span></div>`;return `<div class="cb"><span>${NAME[k]}</span><span class="tr"><i style="width:${(tot[k]/mx*100).toFixed(1)}%;background:${COL[k]}"></i></span><span class="v">${fmt(tot[k])}원${k==='now'?'<small>기준</small>':`<small style="color:${d>=0?'var(--green,#2e7d32)':'var(--red,#c62828)'}">${d>=0?'+':''}${fmt(d)}원 (${d>=0?'+':''}${(d/tot.now*100).toFixed(1)}%)</small>`}</span></div>`}).join('');
 }
 
 
@@ -1004,7 +1009,7 @@ function fillSet(){
   const s=st.set;
   $('rest').innerHTML=$('juhu').innerHTML=DOW.map((x,i)=>`<option value="${i}">${x}요일</option>`).join('');
   $('join').value=s.join||'';$('night').value=s.night;
-  $('myIn').checked=s.myIn;$('bm').checked=!!s.bm;$('ggReal').checked=s.ggReal;$('ggWage').value=s.ggWage;document.querySelectorAll('.rz').forEach(e=>{const v=(s.raise||{})[e.dataset.y];e.value=v?v:'';});document.querySelectorAll('.rzf').forEach(e=>{const o=s.rzFrom||{},y=e.dataset.y;e.value=(y in o)?(o[y]||''):(RZ_LATE[y]||'');});
+  $('myIn').checked=s.myIn;$('bm').checked=!!s.bm;document.querySelectorAll('.rz').forEach(e=>{const v=(s.raise||{})[e.dataset.y];e.value=v?v:'';});document.querySelectorAll('.rzf').forEach(e=>{const o=s.rzFrom||{},y=e.dataset.y;e.value=(y in o)?(o[y]||''):(RZ_LATE[y]||'');});
   syncWage();
 }
 function syncHob(){const j=st.set.join,h=hobAt(Y,M);$('hob').value=h;$('hob').disabled=!!j;
@@ -1052,9 +1057,8 @@ $('hist').addEventListener('change',e=>{const i=e.target.closest('[data-from]');
 $('night').addEventListener('change',e=>{st.set.night=e.target.value;renderOut();setSum();save();});
 $('bgw').addEventListener('input',e=>{const v=parseFloat(e.target.value),m=mon();if(v>0)m.bgW=v;else delete m.bgW;renderOut();save();});
 for(const k of ['edu','ann','trn','etc']){$(k).addEventListener('input',e=>{const v=parseFloat(e.target.value),m=mon();delete m[k];if(v>0)m[k+'Amt']=v;else delete m[k+'Amt'];renderOut();save();});$(k).addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0&&v<1000)toast('명세서에 적힌 금액(원)을 그대로 넣으세요 (예: 1,134,496)');});}
-$('ggWage').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.set.ggWage=v>0?v:17452;renderOut();save();});
 $('nosafe').addEventListener('change',e=>{mon().ns=e.target.checked;renderOut();setSum();save();});
-for(const k of ['myIn','ggReal','bm'])$(k).addEventListener('change',e=>{st.set[k]=e.target.checked;renderOut();save();});
+for(const k of ['myIn','bm'])$(k).addEventListener('change',e=>{st.set[k]=e.target.checked;renderOut();save();});
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.more){chipsOpen(!$('chips').classList.contains('open'));return;}paint=paint===b.dataset.p?null:b.dataset.p;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!!paint&&x===b)));showHint();});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day[data-d]');if(b)apply(+b.dataset.d);});
