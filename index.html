@@ -29,7 +29,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .mnav b{font-size:19px}
 .mnav button{min-width:56px;min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:20px}
 /* paint chips */
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 3px;border-bottom:1px solid var(--rule)}
+.tools{position:sticky;top:calc(var(--tabh,126px) - var(--toolup,0px));z-index:5;background:var(--bg);padding:4px 0 3px;border-bottom:1px solid var(--rule)}
 .tools p{margin:0 0 6px;font-size:13px;color:var(--mute)}
 .chint[hidden]{display:none}
 .chint{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--panel);color:var(--ink);font-size:13.5px;line-height:1.5}
@@ -70,7 +70,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ymbar{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;margin-top:-1px}
 .tabs .ymbar button{min-height:38px;min-width:32px;flex:0 0 auto;padding:0 6px;font-size:18px;border-radius:10px;color:var(--ink);border-color:var(--rule);background:var(--panel)}
 .ymbar select{flex:0 0 auto;width:auto;min-width:0;min-height:30px;font:inherit;font-size:14px;font-weight:700;padding:1px 2px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink)}
-body[data-tab=help] .ymbar,body[data-tab=help] .ybp{display:none}
+body[data-tab=help] .ymbar,body[data-tab=help] .ybp,body[data-tab=help] .ybinfo,body[data-tab=set] .ybinfo{display:none}
+.tabs .ymbar button[data-yb="-1"]{margin-left:16px;min-width:44px}.tabs .ymbar button[data-yb="1"]{margin-right:16px;min-width:44px}
+.ybinfo{grid-column:1/-1;text-align:center;font-size:12.5px;font-weight:600;color:var(--mute);margin-top:-3px;line-height:1.3}
 .tabs .ybb{min-width:132px!important;font-size:16px!important;font-weight:700}
 .ybp{grid-column:1/-1;border:1px solid var(--rule);border-radius:12px;padding:6px;background:var(--panel)}
 .ybpy{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px}.ybpy b{font-size:16px;min-width:64px;text-align:center}.tabs .ybpy button{min-width:44px}
@@ -112,7 +114,7 @@ body:not([data-tab="set"]) .t-set{display:none!important}
 .cnt b{font-weight:700}
 /* results */
 .out{background:var(--panel);border-radius:16px;padding:clamp(16px,3vw,28px)}
-@media(min-width:901px){.out{position:sticky;top:12px}}
+@media(min-width:901px){.out{position:sticky;top:calc(var(--tabh,126px) + 12px)}}
 .cap{color:var(--mute);font-size:14px;margin:0 0 2px}
 .big{font-size:clamp(32px,7vw,50px);font-weight:700;line-height:1.05;white-space:nowrap}
 .big small{font-size:.4em;font-weight:500;margin-left:3px}
@@ -286,10 +288,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-6 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-11 판</span></p>
   <p class="sub" style="font-size:13.5px;margin-top:4px">개인이 만든 <b>참고용</b> 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다.</p>
 </header>
-<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
+<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybinfo" id="ybInfo" aria-live="polite"></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
 
 <section class="band t-set" style="padding-top:0" aria-label="설정">
 <div class="qs" id="qs">
@@ -347,7 +349,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <div class="seg" id="first"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div>
     <small style="color:var(--mute);font-size:12.5px;flex-basis:100%">근무 주마다 오전·오후가 번갈아 채워지고, 다음 달로도 이어집니다. 한 달만 맞춰 고르면 그 뒤 달은 저절로 맞습니다</small></div>
   <div class="tools">
-  <div class="mnav">
+  <div class="mnav" style="display:none">
     <button type="button" id="prev" aria-label="이전 달">‹</button>
     <button type="button" class="mt" id="mtBtn" aria-expanded="false" aria-controls="mPanel" title="눌러서 연월 바로 고르기"><b id="mtitle"></b><span class="mtc" aria-hidden="true">▾</span></button>
     <button type="button" id="next" aria-label="다음 달">›</button>
@@ -520,9 +522,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
 <li><b>명세서와 맞춰 봤음</b>: 고칠 게 없어 달력에 아무것도 안 칠했는데 명세서와 맞은 달은, 달력 아래 "이 달은 명세서와 맞춰 봤음"을 체크하면 그 달에도 ●이 붙습니다. 계산은 바뀌지 않습니다.</li>
 <li><b>연도별 인상률 칸</b>: 아직 오지 않은 해(올해 다음 해부터)의 인상률·실제 반영 달 칸은 숨겨 두었다가 그 해가 되면 나타납니다.</li>
-<li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·비교·소급분 탭). « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
+<li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·비교·소급분 탭). 그 아래 작은 줄에 입사 연월 · 그 달 호봉 · 그 달 시급이 나옵니다(인상이 늦게 반영된 달은 "인상 전" 표시). « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
 <li><b>되돌리기</b>: 달력 아래 "↶ 되돌리기"를 누르면 방금 바꾼 것(날짜 칠하기, 설정, 금액 입력, 백업 불러오기 등)이 최근 것부터 하나씩 취소됩니다. 최근 60번까지 기억하며, 화면을 새로 열면 기록은 비워집니다.</li>
-<li><b>달 이동</b>: ‹ › 로 한 달씩, 달력 제목(○년 ○월)을 누르면 연도와 월을 고르는 칸이 열려 바로 갑니다(휴대폰·컴퓨터 모두). 달력에 직접 입력한 달은 제목과 월 버튼에 <span style="color:var(--blue)">●</span>이, 그런 달이 있는 해는 연도 목록에 ●이 붙습니다. 공휴일은 2020~2035년이 들어 있습니다.</li>
+<li><b>달 이동</b>: 맨 위 고정바에서 합니다(휴대폰·컴퓨터 모두). 달력에 직접 입력한 달은 고정바와 월 버튼에 <span style="color:var(--blue)">●</span>이, 그런 달이 있는 해는 연도 옆에 ●이 붙습니다. 공휴일은 2020~2035년이 들어 있습니다.</li>
 </ul>
 
 <h3>시급과 임금 인상률</h3>
@@ -857,7 +859,7 @@ function renderOut(){
     const ta=+monR().trnAmt||0;if(ta){$('total').innerHTML=`${fmt(ta)}<small>원</small>`;$('totNote').textContent=`입사(${jy}.${jm}) 전 견습 기간이라 견습수당만 들어갑니다.`;$('lines').innerHTML=`<tr><td>견습수당<small>입력한 금액</small></td><td class="n">${fmt(ta)}원</td></tr><tr class="tot"><td>합계 (세전)</td><td class="n">${fmt(ta)}원</td></tr>`;}else{$('total').innerHTML='입사 전';$('totNote').textContent=msg;$('lines').innerHTML='';}$('bonus').hidden=true;$('bars').innerHTML=`<p class="note">${msg}</p>`;$('mdetail').innerHTML='';}}
 }
 
-function setSum(){const s=st.set;$('setSum').textContent=`${s.join?'입사 '+s.join.replace('-','.')+' · ':''}${hobAt(Y,M)}호봉 · 시급 ${fmt(paidW(Y,M))}원${paidW(Y,M)!==wage()?` (인상 반영 전, 오른 시급 ${fmt(wage())}원)`:''} · ${DOW[restFor(Y,M,1).rest]} 휴무 · ${DOW[restFor(Y,M,1).juhu]} 주휴${s.fix?` · ${s.fix==='am'?'오전만':'오후만'}${s.fixFrom?`(${s.fixFrom.replace('-','.')}~)`:''}`:''} · 야간 ${s.night==='23'?'2·3h':'1·2h'}`;}
+function setSum(){const s=st.set;try{ybInfoSync()}catch(e){}$('setSum').textContent=`${s.join?'입사 '+s.join.replace('-','.')+' · ':''}${hobAt(Y,M)}호봉 · 시급 ${fmt(paidW(Y,M))}원${paidW(Y,M)!==wage()?` (인상 반영 전, 오른 시급 ${fmt(wage())}원)`:''} · ${DOW[restFor(Y,M,1).rest]} 휴무 · ${DOW[restFor(Y,M,1).juhu]} 주휴${s.fix?` · ${s.fix==='am'?'오전만':'오후만'}${s.fixFrom?`(${s.fixFrom.replace('-','.')}~)`:''}`:''} · 야간 ${s.night==='23'?'2·3h':'1·2h'}`;}
 function yearSum(yy){const sy=Y,sm=M;let pay=0,bon=0,gap=0,nM=0;const jk=st.set.join?(([a,b])=>a*12+b-1)(st.set.join.split('-').map(Number)):-1;
   for(let m=0;m<12;m++){if(yy*12+m<jk){pay+=+((st.m[`${yy}-${pad(m+1)}`]||{}).trnAmt)||0;continue;}nM++;Y=yy;M=m;const c=counts(),rn=calc('now',c,readSet()),rp=calc('now',c,readSet(true)),bp=m+1>11?[yy+1,0]:[yy,m+1],BM=!!st.set.bm,b=BM?Math.round(bonusFor(yy,m,true)):m%2?Math.round(bonusFor(bp[0],bp[1],true)):0,bE=BM?Math.round(bonusFor(yy,m)):m%2?Math.round(bonusFor(bp[0],bp[1])):0;pay+=rp.pay;bon+=b;gap+=(rn.pay-rp.pay)+(bE-b);}
   Y=sy;M=sm;return {pay,bon,gap,nM};}
@@ -1006,7 +1008,7 @@ function apply(d){
   else if(paint==='sub'){if(t==='work'){toast('대체는 쉬는 날(회색 칸)에 쓰는 버튼입니다');return;}if(!wk){toast('먼저 오전이나 오후를 칠한 뒤 대체를 누르세요');return;}e.sub=!e.sub;}
   else if(paint==='sh'){if(t==='work'){toast('쉬프트는 쉬는 날(회색 칸)에 쓰는 버튼입니다');return;}if(e.s==='sh')delete m.d[d];else{e.s='sh';e.sim=false;e.sub=false;}}
   else if(paint==='auto'){delete m.d[d];}
-  else if(['am','pm','la','yu','ab','mu','pa','hf','off'].includes(paint)&&m.d[d]&&m.d[d].s===paint){delete m.d[d];toast('같은 버튼을 한 번 더 눌러 처음 상태로 되돌렸습니다');}
+  else if(['am','pm','la','yu','ab','mu','pa','hf','off','bg'].includes(paint)&&m.d[d]&&m.d[d].s===paint){delete m.d[d];toast('같은 버튼을 한 번 더 눌러 처음 상태로 되돌렸습니다');}
   else if(['la','yu','ab','mu','pa','hf','bg'].includes(paint)&&t!=='work'){toast('연차·유급·무급·파업·반일·병가는 근무일에만 넣을 수 있습니다');return;}
   else{e.s=paint;if(paint==='off'||!['am','pm'].includes(paint)){e.sim=false;e.sub=false;}
     if(t!=='work'&&paint==='off')delete m.d[d];
@@ -1078,8 +1080,11 @@ $('prev').addEventListener('click',()=>{M--;if(M<0){M=11;Y--;}syncWage();render(
 $('next').addEventListener('click',()=>{M++;if(M>11){M=0;Y++;}syncWage();render();});
 function monEd(y,m){const mm=st.m[`${y}-${pad(m+1)}`];return !!mm&&!!(mm.ok||Object.keys(mm.d||{}).length||Object.keys(mm.hol||{}).length||mm.carry||mm.carryAmt||mm.edu||mm.ann||mm.eduAmt||mm.annAmt||mm.trnAmt||mm.etcAmt||mm.bgW||isFirstSet(mm));}
 let ybPY=null;
-function ybFill(){const y=ybPY;$('ybpY').textContent=y+'년';$('ybpM').innerHTML=Array.from({length:12},(_,i)=>`<button type="button" data-pm="${i}" aria-pressed="${y===Y&&i===M}">${i+1}월${monEd(y,i)?'<i>●</i>':''}</button>`).join('');}
-function ybSync(){$('ybBtn').innerHTML=`${Y}년 ${M+1}월${monEd(Y,M)?' <span style="color:var(--blue)">●</span>':''} ▾`;if(!$('ybPanel').hidden)ybFill();}
+function ybFill(){const y=ybPY;$('ybpY').textContent=y+'년'+([0,1,2,3,4,5,6,7,8,9,10,11].some(i=>monEd(y,i))?' ●':'');$('ybpM').innerHTML=Array.from({length:12},(_,i)=>`<button type="button" data-pm="${i}" aria-pressed="${y===Y&&i===M}">${i+1}월${monEd(y,i)?'<i>●</i>':''}</button>`).join('');}
+// 고정바 높이만큼 아래에 오전·오후 버튼 줄을 붙임
+{const n=document.querySelector('nav.tabs'),f=()=>document.documentElement.style.setProperty('--tabh',Math.floor(n.getBoundingClientRect().height)+'px'),g=()=>{const t=document.querySelector('.tools'),c=t&&t.querySelector('.chip');if(c&&c.offsetParent)document.documentElement.style.setProperty('--toolup',Math.max(0,Math.floor(c.getBoundingClientRect().top-t.getBoundingClientRect().top)-6)+'px');};f();g();if(window.ResizeObserver)new ResizeObserver(g).observe(document.querySelector('.tools'));if(window.ResizeObserver)new ResizeObserver(f).observe(n);window.addEventListener('resize',f);}
+function ybInfoSync(){const e=$('ybInfo');if(!e)return;const s=st.set,pw=paidW(Y,M),w=wage();e.textContent=`${s.join?'입사 '+s.join.replace('-','.'):'입사 미입력'} · ${hobAt(Y,M)}호봉 · 시급 ${fmt(pw)}원${pw!==w?' (인상 전)':''}`;}
+function ybSync(){ybInfoSync();$('ybBtn').innerHTML=`${Y}년 ${M+1}월${monEd(Y,M)?' <span style="color:var(--blue)">●</span>':''} ▾`;if(!$('ybPanel').hidden)ybFill();}
 function mpFill(y){const ys=$('mpYear');if(!ys.options.length)for(let k=2015;k<=2035;k++)ys.add(new Option(k+'년',k));for(const op of ys.options){const k=+op.value,on=Array.from({length:12},(_,i)=>monEd(k,i)).some(Boolean);op.textContent=k+'년'+(on?' ●':'');}ys.value=y||Y;const sy=+ys.value;$('mpMon').innerHTML=Array.from({length:12},(_,i)=>`<button type="button" data-m="${i}" aria-pressed="${sy===Y&&i===M}">${i+1}월${monEd(sy,i)?'<i class="edot" aria-label="입력함">●</i>':''}</button>`).join('');}
 function mpOpen(on){$('mPanel').hidden=!on;$('mtBtn').setAttribute('aria-expanded',String(on));if(on)mpFill();}
 $('yrsBox').addEventListener('toggle',()=>{try{renderYears()}catch(e){}});
