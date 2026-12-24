@@ -64,7 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .s-pa{background:light-dark(#f6ead6,#33270f);color:light-dark(#8a5a12,#e0b46a)}
 .s-mu{background:light-dark(#ece4f6,#2a2036);color:light-dark(#6b4c99,#c4a8e8)}
 .rzgap td{color:var(--mute);font-size:.92em;border-top:1px dashed var(--line,#ccc)}
-.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr 1.75fr .9fr;gap:6px;max-width:1120px;margin:0 auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:.75fr .75fr 1.55fr .9fr;gap:6px;max-width:1120px;margin:0 auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--rule)}
 .tabs button{min-height:46px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:700}
 .tabs button[data-tab=pay]{color:var(--blue);border-color:var(--blue)}.tabs button[data-tab=sg]{color:var(--amber);border-color:var(--amber)}.tabs button[data-tab=pay][aria-selected=true]{background:var(--blue);color:var(--bg)}.tabs button[data-tab=sg][aria-selected=true]{background:var(--amber);color:var(--bg)}body[data-tab=pay] .tabs{border-bottom:2px solid var(--blue)}body[data-tab=sg] .tabs{border-bottom:2px solid var(--amber)}.tabs button[data-tab=help]{color:var(--teal);border-color:var(--teal)}.tabs button[data-tab=help][aria-selected=true]{background:var(--teal);color:var(--bg)}body[data-tab=help] .tabs{border-bottom:2px solid var(--teal)}.tabs button{padding:0 4px;font-size:15.5px;white-space:nowrap}
 .ymbar{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;margin-top:-1px}
@@ -81,6 +81,10 @@ body[data-tab=help] .ymbar,body[data-tab=help] .ybp{display:none}
 body:not([data-tab="pay"]) .t-pay{display:none!important}
 body:not([data-tab="sg"]) .t-sg{display:none!important}
 body:not([data-tab="help"]) .t-help{display:none!important}
+body:not([data-tab="set"]) .t-set{display:none!important}
+.qs .setin{border:0;background:none;padding:0;margin:4px 0 8px;border-radius:0}.qs .qh3{font-size:17px;margin:18px 0 2px;padding-top:12px;border-top:1px solid var(--rule)}.qs .qh3 small{font-size:12.5px;font-weight:400;color:var(--mute);margin-left:6px}.qs .qsum{font-size:13.5px;color:var(--ink);margin:2px 0 8px;font-weight:500}
+.tabs button[data-tab=set]{color:var(--ink);border-color:var(--ink)}.tabs button[data-tab=set][aria-selected=true]{background:var(--ink);color:var(--bg)}body[data-tab=set] .tabs{border-bottom:2px solid var(--ink)}body[data-tab=set] .ymbar,body[data-tab=set] .ybp{display:none}
+.mset{padding:2px 14px 10px;margin:12px 0}.mset .msh{margin:10px 0 4px;font-weight:700;color:var(--blue);font-size:16px}.mset .msh small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
 .rz2{padding:6px 0;border-bottom:1px solid var(--rule)}.rzh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-bottom:4px}.rzh small{color:var(--mute);font-size:.85em}.rzg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rzc{display:grid!important;gap:3px;font-size:.8em;color:var(--mute)}.rzc input{width:100%!important;min-width:0;box-sizing:border-box;height:40px!important;min-height:40px!important;margin:0!important;padding:0 9px!important;border:1px solid var(--rule)!important;border-radius:10px!important;background:var(--bg)!important;color:var(--ink)!important;font:inherit!important;font-size:15px!important;text-align:left!important;-webkit-appearance:none;appearance:none}.rzc input:disabled{opacity:.55}.rzc input::-webkit-date-and-time-value{text-align:left}
 #chips:not(.open) .chip.x{display:none}#chips .chip.more{font-weight:700;color:var(--blue)}
 #qsHead{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -282,14 +286,16 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-16 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-6 판</span></p>
+  <p class="sub" style="font-size:13.5px;margin-top:4px">개인이 만든 <b>참고용</b> 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다.</p>
 </header>
-<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
+<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
 
-<section class="band t-pay" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
+<section class="band t-set" style="padding-top:0" aria-label="설정">
 <div class="qs" id="qs">
-  <h2 id="qsHead" role="button" tabindex="0" aria-expanded="true">처음이면 이것만 하세요 <span class="qchev" aria-hidden="true"></span></h2>
-  <p class="qsub">아래 4가지만 고르면 급여와 통상임금 소급분이 자동으로 나옵니다. <b>입사 연월</b>만 넣어도 호봉·시급·상여가 정해지고, 소송 기간 중 입사한 달부터 소급분이 계산됩니다. 소급분은 <b>상여를 받은 달 기준</b>이라, 상여가 나오기 시작하는 입사 6개월 뒤부터 실제 금액이 생깁니다. 나머지 칸은 안 건드려도 됩니다.</p>
+  <h2 id="qsHead">설정</h2>
+  <p class="qsub">아래 1~4만 고르면 급여와 통상임금 소급분이 자동으로 나옵니다. <b>입사 연월</b>만 넣어도 호봉·시급·상여가 정해지고, 소송 기간 중 입사한 달부터 소급분이 계산됩니다. 소급분은 <b>상여를 받은 달 기준</b>이라, 상여가 나오기 시작하는 입사 6개월 뒤부터 실제 금액이 생깁니다. 나머지 칸은 안 건드려도 됩니다.</p>
+  <p class="qsum" id="setSum"></p>
   <div class="qr"><span class="qn" id="qn1">1</span><label for="qJoin">입사 연월 · 일<small>호봉·시급·소급분 자동. 날짜는 첫 상여 일할 계산용(모르면 비움)</small></label><div style="display:grid;gap:6px"><input id="qJoin" type="month" min="1980-01" max="2035-12"><input id="qJoinDay" type="number" inputmode="numeric" min="1" max="31" placeholder="입사 일 (예: 15)" aria-label="입사일" style="width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)"></div></div>
   <div class="qr"><span class="qn" id="qn2">2</span><label>쉬는 요일<small>휴무일 · 주휴일 (입사 때 요일)</small></label><div class="two"><select id="qRest" aria-label="휴무일"><option value="0">일</option><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option></select><select id="qJuhu" aria-label="주휴일"><option value="0">일</option><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option></select></div></div>
   <details class="qh" id="qHistBox"><summary>쉬는 요일이 바뀐 적 있으면 추가 <span id="qHistN"></span></summary>
@@ -299,16 +305,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="qr"><span class="qn" id="qn3">3</span><label>근무 형태<small id="qFirstM"></small></label><div style="display:grid;gap:6px"><select id="qFix" aria-label="근무 형태"><option value="">오전·오후 번갈아</option><option value="am">오전만</option><option value="pm">오후만</option></select><label id="qFixFromL" style="font-size:12.5px;font-weight:400;color:var(--mute)">언제부터 (비우면 처음부터)<input id="qFixFrom" type="month" min="2020-01" max="2035-12" style="margin-top:3px"></label><div class="seg" id="qFirst" hidden><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div></div>
   <div class="qr"><span class="qn" id="qn4">4</span><label>통상임금 소송<small>참여한 것에 체크</small></label><span></span>
     <div class="qsg"><label><input type="checkbox" data-k="c1"> 1차 (처음 참여)</label><label><input type="checkbox" data-k="c1a"> 1차 추가 (공백구간)</label><label><input type="checkbox" data-k="c2"> 2차</label><label><input type="checkbox" data-k="c0"> 1차 전체 (2020~)</label></div></div>
-  <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
-  <p class="qfoot">더 정확하게 하려면: 연차·결근·추가근무·심야가 있던 날만 아래 달력에서 고치세요. 판결 방식(동아 176 / 우신 209)과 소송별 금액은 맨 위 <a href="#sgCases" id="qGoSg">통상임금 소급분·비교 탭</a>에 있습니다.</p>
-</div>
-</section>
-
-<main class="band grid t-pay">
-<section aria-label="근무 달력">
-  <details class="set" id="setbox">
-    <summary><span class="sic" aria-hidden="true">⚙</span><span><b>설정</b> <span class="sopen"></span><small id="setSum"></small></span></summary>
-    <p class="note" style="margin:8px 0">입사 연월·일, 휴무일·주휴일과 바뀐 기록, 근무 형태는 맨 위 <b>"처음이면 이것만 하세요"</b> 칸에서 고칩니다.</p>
+  <h3 class="qh3">더 맞추기 <small>모르면 그대로 두세요</small></h3>
+  <div class="set setin">
     <div class="r" hidden><label for="join">입사 연월<small id="joinHint">넣으면 호봉이 자동으로 정해집니다 (입사한 달에 오름)</small></label><input id="join" type="month" min="1980-01" max="2035-12" style="width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)"></div>
     <div class="r"><label for="hob">호봉<small id="hobHint">2025 단협 임금산정표</small></label>
       <select id="hob"><option value="1">1호봉 (1년 미만)</option><option value="2">2호봉 (1~4년)</option><option value="3" selected>3호봉 (4~7년)</option><option value="4">4호봉 (7~10년)</option><option value="5">5호봉 (10~13년)</option><option value="6">6호봉 (13~16년)</option><option value="7">7호봉 (16~19년)</option><option value="8">8호봉 (19~22년)</option><option value="9">9호봉 (22년 이상)</option></select></div>
@@ -325,15 +323,26 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     </div>
     <div class="r"><label for="night">야간 시간<small>오전 · 오후. 명세서 "(야간=오전:2h, 오후:3h)"</small></label>
       <select id="night"><option value="23">2h · 3h</option><option value="12">1h · 2h (단협)</option></select></div>
-    <div class="r"><label for="edu">교육수당 (원)<small>명세서 금액 그대로 · 이번 달만</small></label><input id="edu" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
-    <div class="r"><label for="trn">견습수당 (원)<small>견습을 찍은 달에만 보임 · 명세서 금액 그대로</small></label><input id="trn" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
-    <div class="r"><label for="bgw">유급 병가 시급 (원)<small>병가를 찍은 달에만 보임 · 비우면 전달 시급 · 명세서 병가 시급과 다르면 고치세요</small></label><input id="bgw" type="number" inputmode="numeric" min="0" step="1"></div>
-    <div class="r"><label for="etc">기타 수당 (원)<small>반 쉬프트 등 버튼에 없는 수당 · 명세서 금액 그대로 · 이번 달만</small></label><input id="etc" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
-    <div class="r"><label for="ann">연차수당 (원)<small>명세서 금액 그대로 · 이번 달만</small></label><input id="ann" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
-    <label class="chk"><input type="checkbox" id="nosafe"><span>이번 달 무사고 (만근 시 21만 원)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">이번 달만 바뀝니다. 사고 난 달만 체크를 끄세요.</small></span></label>
-    <label class="chk"><input type="checkbox" id="bm"><span>상여 매월 지급 (기본급의 50%)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사만 켜세요. 1년 금액은 같습니다.</small></span></label>
+    <label class="chk"><input type="checkbox" id="bm"><span>상여 매월 지급 (기본급의 50%)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px"><b style="color:var(--amber)">다른 회사 내용 · 참고용</b>. 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사만 켜세요. 1년 금액은 같습니다.</small></span></label>
     <label class="chk"><input type="checkbox" id="myIn">명절수당도 통상임금에 포함</label>
+    <p class="note" style="margin:8px 0 0">연차·교육·견습·기타 수당, 무사고, 병가 시급처럼 <b>그 달만</b> 들어가는 것은 <b>급여</b> 탭 달력 아래 "이 달 수당"에 있습니다.</p>
+  </div>
+  <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
+  <p class="qfoot">더 정확하게 하려면: 연차·결근·추가근무·심야가 있던 날만 <b>급여</b> 탭 달력에서 고치세요. 판결 방식(동아 176 / 우신 209)과 소송별 금액은 <a href="#sgCases" id="qGoSg">통상비교·소급분 탭</a>에 있습니다.</p>
+</div>
+  <details class="bk" id="bk"><summary>💾 입력 내용 백업 · 불러오기</summary>
+    <p class="bkwarn"><b>⚠ 크롬에서 쓰는 게 더 안전합니다.</b> 카카오톡 안에서 열린 화면은 입력 내용이 지워질 수 있습니다. 오른쪽 아래 ⋮ 버튼 → "다른 브라우저로 열기"로 크롬이나 삼성 인터넷에서 열어 쓰세요.</p>
+    <p class="note">달력과 설정은 이 브라우저에만 저장됩니다. 다른 브라우저나 새 휴대폰으로 옮기거나, 혹시 지워질 때를 대비해 백업 코드를 만들어 카톡 "나와의 채팅" 등에 보관해 두세요.</p>
+    <div class="row2"><button type="button" class="ghost" id="bkMake">백업 코드 만들기</button><button type="button" class="ghost" id="bkCopy" hidden>코드 복사</button><button type="button" class="ghost" id="bkShare" hidden>공유하기</button></div>
+    <textarea id="bkOut" readonly hidden rows="3" aria-label="백업 코드"></textarea>
+    <p class="note" style="margin-top:14px"><b style="color:var(--ink)">불러오기</b>: 보관해 둔 코드를 아래에 붙여 넣고 누르세요. 지금 이 브라우저의 입력 내용은 코드 내용으로 바뀝니다.</p>
+    <textarea id="bkIn" rows="3" placeholder="BUSCAL1: 로 시작하는 코드를 붙여 넣기" aria-label="불러올 백업 코드"></textarea>
+    <div class="row2" style="margin-top:6px"><button type="button" class="ghost" id="bkLoad">불러오기</button></div>
   </details>
+</section>
+
+<main class="band grid t-pay">
+<section aria-label="근무 달력">
   <div class="row2 firstrow"><span style="font-size:15px;font-weight:700">이 달 첫 근무 주</span>
     <div class="seg" id="first"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div>
     <small style="color:var(--mute);font-size:12.5px;flex-basis:100%">근무 주마다 오전·오후가 번갈아 채워지고, 다음 달로도 이어집니다. 한 달만 맞춰 고르면 그 뒤 달은 저절로 맞습니다</small></div>
@@ -378,17 +387,17 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <button type="button" class="ghost" id="clear">이 달 처음 상태로</button>
   </div>
   <div class="row2"><label for="carry" style="font-size:14px;flex:1">전달에서 넘어온 휴일·전일근로 (원)<small style="display:block;color:var(--mute);font-size:12.5px">지난달 근무분을 이번 달 명세서에서 받은 금액 그대로</small></label><input id="carry" type="number" inputmode="numeric" min="0" step="1" placeholder="금액" style="width:110px;font:inherit;font-size:16px;min-height:44px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right"></div>
+  <div class="set mset" id="monSet">
+    <p class="msh">이 달 수당 <small>지금 보고 있는 달에만 들어갑니다 · 명세서 금액 그대로</small></p>
+    <div class="r"><label for="ann">연차수당 (원)</label><input id="ann" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
+    <div class="r"><label for="edu">교육수당 (원)</label><input id="edu" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
+    <label class="chk"><input type="checkbox" id="nosafe"><span>이번 달 무사고 (만근 시 21만 원)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">이번 달만 바뀝니다. 사고 난 달만 체크를 끄세요.</small></span></label>
+    <div class="r"><label for="trn">견습수당 (원)<small>견습을 찍은 달에만 보임 · 명세서 금액 그대로</small></label><input id="trn" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
+    <div class="r"><label for="etc">기타 수당 (원)<small><b style="color:var(--amber)">다른 회사 내용 · 참고용</b> · 반 쉬프트 등 버튼에 없는 수당</small></label><input id="etc" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
+    <div class="r"><label for="bgw">유급 병가 시급 (원)<small>병가를 찍은 달에만 보임 · 비우면 전달 시급 · 명세서 병가 시급과 다르면 고치세요</small></label><input id="bgw" type="number" inputmode="numeric" min="0" step="1"></div>
+  </div>
   <ul class="hols" id="hols"></ul>
   <div class="cnt" id="cnt"></div>
-  <details class="bk" id="bk"><summary>💾 입력 내용 백업 · 불러오기</summary>
-    <p class="bkwarn"><b>⚠ 크롬에서 쓰는 게 더 안전합니다.</b> 카카오톡 안에서 열린 화면은 입력 내용이 지워질 수 있습니다. 오른쪽 아래 ⋮ 버튼 → "다른 브라우저로 열기"로 크롬이나 삼성 인터넷에서 열어 쓰세요.</p>
-    <p class="note">달력과 설정은 이 브라우저에만 저장됩니다. 다른 브라우저나 새 휴대폰으로 옮기거나, 혹시 지워질 때를 대비해 백업 코드를 만들어 카톡 "나와의 채팅" 등에 보관해 두세요.</p>
-    <div class="row2"><button type="button" class="ghost" id="bkMake">백업 코드 만들기</button><button type="button" class="ghost" id="bkCopy" hidden>코드 복사</button><button type="button" class="ghost" id="bkShare" hidden>공유하기</button></div>
-    <textarea id="bkOut" readonly hidden rows="3" aria-label="백업 코드"></textarea>
-    <p class="note" style="margin-top:14px"><b style="color:var(--ink)">불러오기</b>: 보관해 둔 코드를 아래에 붙여 넣고 누르세요. 지금 이 브라우저의 입력 내용은 코드 내용으로 바뀝니다.</p>
-    <textarea id="bkIn" rows="3" placeholder="BUSCAL1: 로 시작하는 코드를 붙여 넣기" aria-label="불러올 백업 코드"></textarea>
-    <div class="row2" style="margin-top:6px"><button type="button" class="ghost" id="bkLoad">불러오기</button></div>
-  </details>
 
 </section>
 
@@ -425,6 +434,19 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <details class="ymon" id="yrsBox"><summary>연도별 연봉</summary><p class="note" style="margin:0 0 4px">입사한 해부터 올해까지 해마다 위 "연봉 예상"과 같은 방식(근무한 해 기준, 인상 소급분 포함)으로 더합니다. 줄을 누르면 그 해로 넘어갑니다.</p><div style="overflow-x:auto"><table class="ytab"><thead><tr><th>연도</th><th>연봉 <small>(급여 · 상여 · 인상 소급분)</small></th></tr></thead><tbody id="yrsRows"></tbody></table></div></details>
 </section>
 
+<section class="band t-sg" aria-label="방식별 비교" style="padding-top:0">
+  <h2 style="font-size:22px">통상임금 방식별 비교</h2>
+  <p class="note" style="margin-bottom:8px">지금 방식과 판결 방식(동아 176 · 우신 209 · 경기)을 같은 달력으로 비교합니다. 비교할 달은 급여 탭 달력에서 고르세요.</p>
+  <h2 style="font-size:19px">1년으로 보면 <span class="ym" id="cmpY"></span></h2>
+  <div class="bars" id="yBars"></div>
+  <p class="note">지금 방식 = 급여 + 실제 상여. 다른 방식은 상여가 시급에 녹아 있습니다. 경기 방식 명절수당은 없음.</p>
+  <h2 style="font-size:19px;margin-top:22px">한 달로 보면 <span class="ym" id="cmpYM"></span></h2>
+  <p class="note">같은 달력으로 계산한 월 금액입니다. 상여를 매달 녹인 기준이라 지금 방식에도 상여 월평균을 더했습니다. 명절수당은 지금 방식에만 있는 달에 넣었습니다.</p>
+  <p class="note" id="ggWarn2" style="color:var(--teal);font-weight:600;display:none"></p>
+  <div class="bars" id="bars"></div>
+  <div id="mdetail"></div>
+</section>
+
 <section class="band t-sg" aria-label="소급분" style="padding-top:0">
   <h2 style="font-size:22px">판결 나면 받을 소급분 (추정)</h2>
   <p class="note" style="margin-bottom:6px">고른 기간의 달마다 <b>판결 방식 급여 − 지금 받은 급여</b>를 더합니다. 기간은 모두 <b>일한 달</b> 기준입니다. 급여는 다음 달 13일에 나오니, 소송 문서에 "2025.2 지급분부터"라고 적혀 있으면 여기서는 <b>2025년 1월</b>부터 고르세요(1차 2020.2~2025.1 지급분 = 2020.1~2024.12 근무분). 상여는 <b>실제로 받은 달</b>(1·3·5·7·9·11월)에 넣어 그달 통상시급을 계산합니다(입사 6개월이 지난 달분부터라 첫 상여는 보통 7~8개월째). 달력에 입력하지 않은 달은 기본 근무표(만근, 오전·오후 번갈아)로 계산하고, 입사 전 달은 뺍니다.</p>
@@ -443,23 +465,11 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <p class="note">실제 소급 범위(기간, 포함 항목, 재직조건 상여 인정 여부, 소멸시효)는 판결과 회사 계산에 따라 달라집니다. 이자는 급여일(다음 달 13일)부터 오늘까지 연 6%로 어림한 값입니다. 법률 자문이 아닙니다.</p>
 </section>
 
-<section class="band t-sg" aria-label="방식별 비교" style="padding-top:0">
-  <h2 style="font-size:22px">통상임금 방식별 비교</h2>
-  <p class="note" style="margin-bottom:8px">지금 방식과 판결 방식(동아 176 · 우신 209 · 경기)을 같은 달력으로 비교합니다. 비교할 달은 급여 탭 달력에서 고르세요.</p>
-  <h2 style="font-size:19px">한 달로 보면 <span class="ym" id="cmpYM"></span></h2>
-  <p class="note">같은 달력으로 계산한 월 금액입니다. 상여를 매달 녹인 기준이라 지금 방식에도 상여 월평균을 더했습니다. 명절수당은 지금 방식에만 있는 달에 넣었습니다.</p>
-  <p class="note" id="ggWarn2" style="color:var(--teal);font-weight:600;display:none"></p>
-  <div class="bars" id="bars"></div>
-  <div id="mdetail"></div>
-  <h2 style="font-size:19px">1년으로 보면 <span class="ym" id="cmpY"></span></h2>
-  <div class="bars" id="yBars"></div>
-  <p class="note">지금 방식 = 급여 + 실제 상여. 다른 방식은 상여가 시급에 녹아 있습니다. 경기 방식 명절수당은 없음.</p>
-</section>
-
 
 <section class="band t-help" aria-label="설명서" style="padding-top:8px">
 <div class="help">
 <h2>설명서</h2>
+<p class="note"><b>참고용 계산기입니다.</b> 개인이 만든 것이라 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다. 쉬프트·기타 수당·상여 매월 지급은 다른 회사 내용을 참고로 넣은 것입니다.</p>
 <p class="note">계산기는 주소만 열면 바로 쓸 수 있고, 가입이나 앱 설치가 필요 없습니다. 입력한 내용은 내 휴대폰 브라우저에만 저장되고 다른 사람에게 보이지 않습니다.</p>
 
 <h3>시작하기</h3>
@@ -468,16 +478,16 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>크롬이나 삼성 인터넷에서 여세요.</b> 카톡 안에서 열면 입력한 내용이 지워질 수 있습니다. 오른쪽 아래 ⋮ → "다른 브라우저로 열기".</li>
 <li>크롬 ⋮ → "홈 화면에 추가"를 하면 앱처럼 바로 열립니다.</li>
 <li>제목 아래 "○○○○.○○.○○-○ 판"이 버전입니다. 최신 판과 다르면 주소 끝에 <b>?v=숫자</b>를 붙여 다시 여세요(예: ggoman77.github.io/bus/?v=1220).</li>
-<li>위쪽 탭: <b class="c-pay">급여</b>(처음 설정·달력·이번 달 급여·1년 합계), <b class="c-sg">통상임금 소급분·비교</b>(판결 소급분·방식별 비교), <b class="c-help">설명서</b>(이 화면). 입력은 한 번만 하면 모든 탭이 같이 씁니다.</li>
+<li>위쪽 탭: <b>설정</b>(처음 설정·호봉·시급·인상률·백업), <b class="c-pay">급여</b>(달력·이 달 수당·이번 달 급여·1년 합계), <b class="c-sg">통상비교·소급분</b>(방식별 연봉 비교가 먼저, 그 아래 판결 소급분), <b class="c-help">설명서</b>(이 화면). 입력은 한 번만 하면 모든 탭이 같이 씁니다.</li>
 </ul>
 
 <h3>처음 설정</h3>
-<p>급여 탭 맨 위 "처음이면 이것만 하세요"의 네 가지만 고르면 급여와 소급분이 자동으로 나옵니다.</p>
+<p><b>설정</b> 탭의 1~4 네 가지만 고르면 급여와 소급분이 자동으로 나옵니다.</p>
 <ol>
 <li><b>입사 연월·일</b>: 호봉, 시급, 상여 시작, 소급분이 모두 이것으로 정해집니다. 날짜는 첫 상여 일할 계산용이라 모르면 비워 둡니다.</li>
 <li><b>쉬는 요일</b>: 입사 때 휴무일과 주휴일. 바뀐 적이 있으면 "쉬는 요일이 바뀐 적 있으면 추가"에 바뀐 달과 새 요일을 넣습니다. 여러 번 추가할 수 있습니다.</li>
 <li><b>근무 형태</b>: 보통은 오전·오후 번갈아. 오전만·오후만이면 그것과 시작 달을 고릅니다.</li>
-<li><b>통상임금 소송</b>: 참여한 소송(1차 처음 참여 / 1차 추가 공백 구간 / 2차 / 1차 전체 기간)에 체크합니다. 소급분 탭 위쪽 큰 합계와 "연도별 소급분"도 체크한 소송 기준으로 계산되고, 하나도 체크하지 않으면 1차(처음 참여) + 2차 기준으로 보여 줍니다.</li>
+<li><b>통상임금 소송</b>: 참여한 소송(1차 처음 참여 / 1차 추가 공백 구간 / 2차 / 1차 전체 기간)에 체크합니다. 비교·소급분 탭 아래쪽 소급분 칸의 큰 합계와 "연도별 소급분"도 체크한 소송 기준으로 계산되고, 하나도 체크하지 않으면 1차(처음 참여) + 2차 기준으로 보여 줍니다.</li>
 </ol>
 <p>카드 제목을 누르면 접히고, 접으면 이번 달 예상 급여와 소급분 합계만 남습니다.</p>
 
@@ -492,8 +502,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <tr><td>유급 <small>더보기</small></td><td>청원(경조사) 등 유급 처리한 날</td><td>연차와 같음</td></tr>
 <tr><td>무급 <small>더보기</small></td><td>산재·휴직·결근 등 급여가 안 나오는 날 (결근도 여기로)</td><td>기본급 일할, 그 주 주휴·무사고 빠짐, 상여도 줄어듦. 결근과 계산이 같아 하나로 합침. "이 달 근무일 모두 무급"으로 한 달을 한 번에</td></tr>
 <tr><td>유급병가 <small>더보기</small></td><td>회사가 병가 급여를 주는 특별한 경우만 (보통 병가는 "무급")</td><td>기본급 8h를 병가 시급(기본 전달 시급)으로, 병가만 있는 주는 주휴 없음, 무사고 없음, 상여 월기본급에서 빠짐 (2023년 2월 명세서로 맞춤)</td></tr>
-<tr><td>쉬프트 <small>더보기</small></td><td>쉬는 날(회색 칸)에 한 쉬프트 근무</td><td>명세서 식대로 10h × 1.5 = 15h. 반 쉬프트 등 버튼에 없는 것은 설정의 "기타 수당"에 금액을 넣음</td></tr>
-<tr><td>견습 <small>더보기</small></td><td>입사 전 견습 탄 날</td><td>입사일 전 날짜에만 찍힘. 찍은 달은 설정에 견습수당 칸이 나오니 명세서 금액을 넣음</td></tr>
+<tr><td>쉬프트 <small>더보기</small></td><td>쉬는 날(회색 칸)에 한 쉬프트 근무 <b>(다른 회사 내용 · 참고용)</b></td><td>명세서 식대로 10h × 1.5 = 15h. 반 쉬프트 등 버튼에 없는 것은 달력 아래 "이 달 수당"의 "기타 수당"에 금액을 넣음</td></tr>
+<tr><td>견습 <small>더보기</small></td><td>입사 전 견습 탄 날</td><td>입사일 전 날짜에만 찍힘. 찍은 달은 달력 아래 "이 달 수당"에 견습수당 칸이 나오니 명세서 금액을 넣음</td></tr>
 <tr><td>파업 <small>더보기</small></td><td>파업으로 운행 안 한 날</td><td>그날 기본급·상여만 줄어듦, 주휴는 그대로</td></tr>
 <tr><td>반일 <small>더보기</small></td><td>부분파업·조퇴</td><td>그날 오전·오후 근무로 세서 연장·야간은 그대로 나오고, 기본급에서 4h만 빠짐. 22일 넘는 기본급초과에는 하루로 들어감. 만근·주휴·무사고 그대로, 상여도 4h 빠진 월기본급으로 계산 (2024년 3월 급여·4월 상여 명세서로 확인)</td></tr>
 <tr><td>대체</td><td>쉬는 날 근무를 평일 휴무와 맞바꾼 날</td><td>가산 없이 정상 근무. 맞바꾼 평일은 "강집"으로 칠하면 0h. 대체는 달 단위 상계라, 이 달 대체 횟수만큼 강집을 0h로 봄(월 합계는 어느 강집이든 같음)</td></tr>
@@ -502,15 +512,15 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </tbody></table></div>
 <ul>
 <li><b>오전·오후 이어짐</b>: 입사 달 첫 주만 맞추면 쭉 이어집니다. 조가 바뀐 달은 달력 위 첫 주 오전·오후를 다시 맞춥니다.</li>
-<li><b>무사고 수당</b>: 달마다 따로. 사고 난 달만 설정의 "이번 달 무사고" 체크를 끕니다.</li>
-<li><b>연차수당·교육수당·견습수당</b>: 그 달 설정에 명세서 금액(원)을 그대로 넣습니다. 견습은 날짜로 칠하지 않고 금액만 넣으며, 견습수당 칸은 달력에 견습을 찍은 달에만 보입니다. 견습은 더보기의 "견습" 버튼으로 입사일 전 흐린 날짜에 찍습니다.</li>
-<li><b>기타 수당</b>: 반 쉬프트처럼 버튼에 없는 수당은 그 달 설정의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
-<li><b>상여 매월 지급</b>: 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
+<li><b>무사고 수당</b>: 달마다 따로. 사고 난 달만 달력 아래 "이 달 수당"의 "이번 달 무사고" 체크를 끕니다.</li>
+<li><b>연차수당·교육수당·견습수당</b>: 그 달 달력 아래 "이 달 수당"에 명세서 금액(원)을 그대로 넣습니다. 견습은 날짜로 칠하지 않고 금액만 넣으며, 견습수당 칸은 달력에 견습을 찍은 달에만 보입니다. 견습은 더보기의 "견습" 버튼으로 입사일 전 흐린 날짜에 찍습니다.</li>
+<li><b>기타 수당</b> (다른 회사 내용 · 참고용): 반 쉬프트처럼 버튼에 없는 수당은 그 달 달력 아래 "이 달 수당"의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
+<li><b>상여 매월 지급</b> (다른 회사 내용 · 참고용): 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
 <li><b>입사 전 날짜</b>: 입사 연월과 입사일을 넣으면 그 전 날짜는 흐리게 "입사 전"으로만 보이고 누를 수 없으며 계산에서 빠집니다. 입사 달은 입사일부터 일한 날만 기본급에 들어가고, 만근이 아니라 무사고 포상금은 없습니다.</li>
 <li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
 <li><b>명세서와 맞춰 봤음</b>: 고칠 게 없어 달력에 아무것도 안 칠했는데 명세서와 맞은 달은, 달력 아래 "이 달은 명세서와 맞춰 봤음"을 체크하면 그 달에도 ●이 붙습니다. 계산은 바뀌지 않습니다.</li>
 <li><b>연도별 인상률 칸</b>: 아직 오지 않은 해(올해 다음 해부터)의 인상률·실제 반영 달 칸은 숨겨 두었다가 그 해가 되면 나타납니다.</li>
-<li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·소급분 탭). « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
+<li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·비교·소급분 탭). « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
 <li><b>되돌리기</b>: 달력 아래 "↶ 되돌리기"를 누르면 방금 바꾼 것(날짜 칠하기, 설정, 금액 입력, 백업 불러오기 등)이 최근 것부터 하나씩 취소됩니다. 최근 60번까지 기억하며, 화면을 새로 열면 기록은 비워집니다.</li>
 <li><b>달 이동</b>: ‹ › 로 한 달씩, 달력 제목(○년 ○월)을 누르면 연도와 월을 고르는 칸이 열려 바로 갑니다(휴대폰·컴퓨터 모두). 달력에 직접 입력한 달은 제목과 월 버튼에 <span style="color:var(--blue)">●</span>이, 그런 달이 있는 해는 연도 목록에 ●이 붙습니다. 공휴일은 2020~2035년이 들어 있습니다.</li>
 </ul>
@@ -521,7 +531,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>호봉</b>: 입사일 기준(1년 미만 1호봉, 1~4년 2호봉, 4~7년 3호봉 …). 1일 입사자는 한 달 먼저 오릅니다(예: 2022.9.1 입사 → 2026.8부터 3호봉).</li>
 <li><b>시급 직접 고치기</b>: 명세서와 다르면 그 기간의 아무 달로 가서 설정의 "시급" 칸에 적습니다. 그 기간·그 호봉에만 적용되고, 비우면 자동값으로 돌아갑니다.</li>
 <li><b>해마다 인상률</b>: 설정 "연도별 임금 인상률 · 실제 반영 달"에서 그 해 인상률(%)만 적으면 2월분부터 자동 반영됩니다. 비우면 동결.</li>
-<li><b>늦게 합의된 해</b>: "실제 반영 달"에 오른 시급이 명세서에 처음 찍힌 근무 달을 넣으면, 그 전 달은 명세서와 같은 옛 시급으로 보여 주고 차액은 "인상 소급분"으로 따로 보여 줍니다. 2026년은 9월 합의라 2026.09, 2025년 인상(2025.4~)은 2026.1 근무분부터 찍혀서 2026.01이 기본입니다(2025.12 명세서 시급 12,358원으로 확인). 2024년 인상(2024.2~)도 3월 말 합의라 2024.03 명세서는 옛 시급 11,828원이어서 2024.04가 기본입니다(2024년 4월 상여 명세서의 4월 월기본급 2,175,008원 = 12,358원 × 176h로 확인). 2025년 이전 인상 소급분은 받은 것으로 기본 체크되어 있습니다. 설정의 "연도별 임금 인상률 · 실제 반영 달"에는 2020~2021(동결)부터 2035년까지 칸이 있어, 2022·2023년도 늦게 반영된 걸 명세서로 확인하면 직접 넣을 수 있습니다. 그 전 달은 설정 요약에도 명세서 시급(옛 시급)이 나오고, 시급 칸은 "단협 인상 시급"으로 이름이 바뀌어 오른 시급을 보여 줍니다(소급분 계산용).</li>
+<li><b>늦게 합의된 해</b>: "실제 반영 달"에 오른 시급이 명세서에 처음 찍힌 근무 달을 넣으면, 그 전 달은 명세서와 같은 옛 시급으로 보여 주고 차액은 "인상 소급분"으로 따로 보여 줍니다. 2026년은 9월 합의라 2026.09, 2025년 인상(2025.4~)은 2026.1 근무분부터 찍혀서 2026.01이 기본입니다(2025.12 명세서 시급 12,358원으로 확인). 2024년 인상(2024.2~)도 3월 말 합의라 2024.03 명세서는 옛 시급 11,828원이어서 2024.04가 기본입니다(2024년 4월 상여 명세서의 4월 월기본급 2,175,008원 = 12,358원 × 176h로 확인). 2022년 인상(5%, 2022.2~)은 4월 26일 합의라 2022.4 명세서는 옛 시급(1호봉 10,797원)이고 2022.10 명세서는 오른 시급(11,337원)이어서, 2024년처럼 합의 다음 달인 2022.05를 기본으로 했습니다(5~9월 명세서로는 아직 확인 못 함). 2023년 인상(3.5%)은 2023.2부터 제때 반영돼 따로 넣을 것이 없습니다. 2025년 이전 인상 소급분은 받은 것으로 기본 체크되어 있습니다. 설정의 "연도별 임금 인상률 · 실제 반영 달"에는 2020~2021(동결)부터 2035년까지 칸이 있어, 다른 해도 늦게 반영된 걸 명세서로 확인하면 직접 넣을 수 있습니다. 그 전 달은 설정 요약에도 명세서 시급(옛 시급)이 나오고, 시급 칸은 "단협 인상 시급"으로 이름이 바뀌어 오른 시급을 보여 줍니다(소급분 계산용).</li>
 <li><b>임금 인상 소급분</b>: 급여 탭 "1년으로 보면" 아래 칸에 합계가 나오고, 연봉 예상에도 "아직 못 받은 돈"으로 더해집니다. 이미 받았으면 그 해 줄의 <b>받았으면 체크</b>를 누르세요. 소급분 칸과 달마다 보이는 "인상 소급분" 줄이 사라지고, 연봉에는 "받음"으로 남습니다(체크를 풀면 다시 보임).</li>
 <li><b>입사 전 달</b>: 입사 연월을 넣으면 그 전 달은 급여 예상이 "입사 전"으로만 나오고, 1년 합계에서도 빠집니다. 월평균도 입사 후 개월 수로 나눕니다.</li>
 <li><b>연도별 연봉</b>: 급여 탭 "1년으로 보면" 아래 "연도별 연봉"을 펼치면 입사한 해부터 올해까지 해마다 연봉(급여·상여·인상 소급분)이 나옵니다. 줄을 누르면 그 해로 넘어갑니다.</li>
@@ -547,7 +557,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <h3>백업과 불러오기</h3>
 <p>달력과 설정은 그 폰의 그 브라우저에만 저장됩니다. 많이 입력했으면 꼭 백업해 두세요.</p>
 <ol>
-<li>급여 탭 달력 아래 "💾 입력 내용 백업 · 불러오기"를 엽니다.</li>
+<li><b>설정</b> 탭 아래쪽 "💾 입력 내용 백업 · 불러오기"를 엽니다.</li>
 <li>"백업 코드 만들기" → "코드 복사" 또는 "공유하기" → 카톡 "나와의 채팅"에 보관.</li>
 <li>불러오기: 같은 곳에 코드(BUSCAL1: 로 시작)를 붙여 넣고 "불러오기".</li>
 </ol>
@@ -571,13 +581,14 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <li>절: 근무일에 일하면 절수당 (8h + 9h × 0.5) = 12.5h. 휴무일에 걸린 절은 8h. 주휴일에 걸린 절은 없음.</li>
     <li>휴무일(전일) 근무는 9h × 1.5 + 야간, 주휴일(휴일) 근무는 여기에 연장 1h × 0.5를 더합니다.</li>
     <li>대체근무: 쉬는 날 근무를 평일 휴무와 맞바꾼 경우 정상 근무로 계산합니다(가산 없음). 맞바꾼 평일은 "강집"으로 칠하며, 이 강집은 0h로 보고 8h를 따로 주지 않습니다. 회사는 달 단위로 상계하므로 어느 날끼리 짝인지는 정해져 있지 않습니다. 계산기는 그달 대체 횟수만큼 강집을 0h로 보며, 어느 강집을 0h로 보든 월 합계는 같습니다(화면에는 앞쪽 강집부터 표시). 회사가 월 단위로 상계하는 방식을 따른 것이고, 주 40시간 기준으로 보면 법적으로 다르게 볼 여지가 있습니다.</li>
-    <li>쉬는 요일 변경: 맨 위 처음 설정의 "쉬는 요일이 바뀐 적 있으면 추가"에 바뀐 달과 새 요일을 넣으면 그 달 1일부터 새 요일로 계산하고 이전 달은 그대로 둡니다(여러 번 추가 가능). 회사 규정상 주말→주말, 평일→평일 변경은 1년이 지나야 하고, 평일↔주말 변경은 기간 제한이 없습니다(1년이 안 됐으면 주의 표시만 합니다).</li>
+    <li>쉬는 요일 변경: 설정 탭 처음 설정의 "쉬는 요일이 바뀐 적 있으면 추가"에 바뀐 달과 새 요일을 넣으면 그 달 1일부터 새 요일로 계산하고 이전 달은 그대로 둡니다(여러 번 추가 가능). 회사 규정상 주말→주말, 평일→평일 변경은 1년이 지나야 하고, 평일↔주말 변경은 기간 제한이 없습니다(1년이 안 됐으면 주의 표시만 합니다).</li>
     <li>주휴는 그달 주휴일 수만큼 주고, 그 달 안에서 주휴일 앞 엿새 안에 결근·무급이 있으면 그 주는 빠집니다(전달 날짜는 보지 않음, 2026년 5월 명세서로 확인). 파업은 주휴에 영향이 없습니다. 한 달 내내 결근·무급이라 일한 날(연차·유급·강집·파업·반일 포함)이 하나도 없으면 그 달 주휴는 0입니다(2026년 2월 산재 명세서 확인).</li>
     <li>명절수당은 설날이 든 달 30만 원, 추석이 든 달 35만 원.</li>
     <li>상여는 단협 22조대로 9·11·1·3·5·7월 말에 직전 2개월 월기본급 합의 절반을 따로 줍니다. 급여는 다음 달 13일 지급. 급여 합계에는 넣지 않고, 그 달에만 예상 금액을 따로 보여 줍니다.</li>
     <li>시급: 2025년 4월~2026년 1월은 2025 단협 임금표, 2026년 2월부터 3.2% 인상(2025년 × 1.032, 3호봉 13,305원은 명세서로 확인), 2027년부터는 설정의 연도별 인상률을 2월분부터 차례로 곱함(비우면 동결), 2025년 3월 이전은 해마다 인상률(2024년 4.48%, 2023년 3.5%, 2022년 5%, 2020·2021년 동결)을 거꾸로 나눠 계산했고, 2월부터 적용합니다(2025년만 4월). 인상률과 적용 시기는 동료가 해마다 임단협 표로 확인했습니다. 원 단위 반올림은 실제 표와 몇 원 다를 수 있습니다. 명절수당 65만 원(설 30만·추석 35만)은 2024년 3월 합의라 2024년 추석부터 넣었고, 그 전 명절수당은 금액을 몰라 넣지 않았습니다. 휴무일에 절날 일하면 절수당 12.5h로 계산. 2027년 공휴일은 우주항공청 월력요항 기준(임시공휴일·선거일 미포함). 2028~2035년은 음력 날짜와 대체공휴일 규정으로 미리 계산했고, 선거일(2028.4.12·2032.4.14 총선, 2030.3.27·2035.3.28 대선, 2030.6.12·2034.5.31 지방선거)은 법정 예정일입니다. 2020~2024년은 실제 공휴일(선거일·임시공휴일 포함). 2020년 이전과 2036년 이후는 공휴일이 없어 경고가 뜹니다. 임시공휴일은 들어 있지 않습니다. 새 임시공휴일은 더보기의 "절" 버튼으로 켜고, 대체공휴일 처리가 회사와 다르면 같은 버튼으로 끄세요.</li>
     <li>경기 방식 (서울운수 명세서 기준): 절마다 유급 8h, 절날·쉬는 날 근무는 휴일근무 식 (오전 15h·오후 15.5h), 심야수당 없음. 경기 명절수당은 없습니다 (서울운수 2026년 7~10월 명세서에 항목 없음).</li>
-    <li>입력한 달력은 이 기기 브라우저에만 저장됩니다. "입력 내용 백업"으로 코드를 만들어 두면 다른 브라우저나 새 휴대폰에서 불러올 수 있습니다. 법률 자문이 아닙니다.</li>
+    <li>입력한 달력은 이 기기 브라우저에만 저장됩니다. "입력 내용 백업"으로 코드를 만들어 두면 다른 브라우저나 새 휴대폰에서 불러올 수 있습니다.</li>
+    <li>개인이 만든 참고용 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이며, 법률 자문이 아닙니다. 쉬프트·기타 수당·상여 매월 지급은 다른 회사 내용을 참고로 넣은 것입니다.</li>
   </ul>
 </section>
 <div class="sheet" id="memoSheet" hidden role="dialog" aria-label="운행 메모">
@@ -641,7 +652,7 @@ function yrsAt(y,m){const j=st.set.join;if(!j)return null;const [jy,jm]=j.split(
 function hobAt(y,m){const n=yrsAt(y,m);if(n===null)return st.set.hob;return String(n<1?1:n<4?2:Math.min(9,3+Math.floor((n-4)/3)));}
 function wageAt(y,m){return tblW(hobAt(y,m),perOf(y*12+m));}
 // 인상 합의가 늦어 명세서에 옛 시급이 찍힌 달: 그 해 '실제 반영 시작 달' 전까지는 전년도 표 시급으로 지급되고, 차액은 나중에 소급
-const RZ_LATE={2024:'2024-04',2025:'2026-01',2026:'2026-09'};
+const RZ_LATE={2022:'2022-05',2024:'2024-04',2025:'2026-01',2026:'2026-09'};
 function lateK(p){const o=st.set.rzFrom||{};const v=(String(p) in o)?o[p]:RZ_LATE[p];if(!v)return null;const [a,b]=v.split('-').map(Number);return a*12+b-1;}
 function paidW(y,m){const k=y*12+m,p=perOf(k),L=lateK(p);if(L!==null&&k<L)return tblW(hobAt(y,m),p<=2021?2021:p-1);return wageAt(y,m);}
 // 단협표 기간: 2021=2020.1~2022.1(동결), 2022=2022.2~, 2023, 2024=2024.2~2025.3, 2025=2025.4~2026.1, 2026=2026.2~ … (매년 2월)
@@ -807,7 +818,7 @@ function rzCard(){let el=document.getElementById('rzCard');if(!el){const yb=docu
 function renderRz(){const sy=Y,sm=M,el=rzCard();if(!el)return;try{const r=renderRz0();Y=sy;M=sm;if(!r.items.length){el.style.display='none';el.innerHTML='';return;}el.style.display='';
   const un=r.items.filter(x=>!rzGot(x.p)),gt=r.items.filter(x=>rzGot(x.p)),Tu=un.reduce((a,x)=>a+x.amt,0);
   const gotLine=gt.length?`<p class="note" style="margin-top:10px">${gt.map(x=>`<label class="rzg-l"><input type="checkbox" class="rzGot" data-p="${x.p}" checked> ${x.p}년 인상분 ${fmt(x.amt)}원 <b>받음</b></label>`).join('<br>')}<br><small>체크를 풀면 다시 "받을 돈"으로 보입니다.</small></p>`:'';
-  el.innerHTML=un.length?`<h2 style="font-size:22px;margin-top:0">임금 인상 소급분 <small style="font-size:14px;font-weight:400">(늦게 합의된 인상 · 아직 못 받은 돈)</small></h2><div class="big">${fmt(Tu)}<small>원</small></div><p class="note">${un.map(x=>`${x.p}년 인상 ${x.s1} 근무분 ${x.n}개월`).join(' · ')}</p><div style="overflow-x:auto"><table class="ytab"><thead><tr><th>인상 연도</th><th>차액 <small>(급여 · 상여)</small></th></tr></thead><tbody>${un.map(x=>`<tr><td>${x.p}년<small class="bs" style="white-space:nowrap">${x.s1} 근무분</small><label class="rzg-l" style="display:flex;gap:6px;align-items:center;font-size:13.5px;margin-top:4px"><input type="checkbox" class="rzGot" data-p="${x.p}"> 받았으면 체크</label></td><td>${fmt(x.amt)}<small class="bs" style="white-space:nowrap">급여 ${fmt(x.gp)}</small><small class="bs" style="white-space:nowrap">상여 ${fmt(x.gb)}</small></td></tr>`).join('')}</tbody></table></div><p class="note">인상이 늦게 합의돼 명세서에 옛 시급이 찍힌 달의 차액입니다. 아직 못 받았다면 그때 다니던 회사에 청구할 돈이고, 받으면 보통 나중 달 명세서에 "소급분"으로 들어옵니다. <b>받았으면 체크</b>하면 이 칸과 달마다 보이는 "인상 소급분" 줄이 사라집니다. 기간은 설정의 "인상 실제 반영" 칸으로 정해지고, 연차수당은 그 달 설정에 연차수당 금액을 넣어야 포함됩니다.</p>${gotLine}`
+  el.innerHTML=un.length?`<h2 style="font-size:22px;margin-top:0">임금 인상 소급분 <small style="font-size:14px;font-weight:400">(늦게 합의된 인상 · 아직 못 받은 돈)</small></h2><div class="big">${fmt(Tu)}<small>원</small></div><p class="note">${un.map(x=>`${x.p}년 인상 ${x.s1} 근무분 ${x.n}개월`).join(' · ')}</p><div style="overflow-x:auto"><table class="ytab"><thead><tr><th>인상 연도</th><th>차액 <small>(급여 · 상여)</small></th></tr></thead><tbody>${un.map(x=>`<tr><td>${x.p}년<small class="bs" style="white-space:nowrap">${x.s1} 근무분</small><label class="rzg-l" style="display:flex;gap:6px;align-items:center;font-size:13.5px;margin-top:4px"><input type="checkbox" class="rzGot" data-p="${x.p}"> 받았으면 체크</label></td><td>${fmt(x.amt)}<small class="bs" style="white-space:nowrap">급여 ${fmt(x.gp)}</small><small class="bs" style="white-space:nowrap">상여 ${fmt(x.gb)}</small></td></tr>`).join('')}</tbody></table></div><p class="note">인상이 늦게 합의돼 명세서에 옛 시급이 찍힌 달의 차액입니다. 아직 못 받았다면 그때 다니던 회사에 청구할 돈이고, 받으면 보통 나중 달 명세서에 "소급분"으로 들어옵니다. <b>받았으면 체크</b>하면 이 칸과 달마다 보이는 "인상 소급분" 줄이 사라집니다. 기간은 설정의 "인상 실제 반영" 칸으로 정해지고, 연차수당은 그 달 달력 아래 "이 달 수당"에 연차수당 금액을 넣어야 포함됩니다.</p>${gotLine}`
    :`<h2 style="font-size:18px;margin-top:0">임금 인상 소급분</h2>${gotLine}`;
   el.onchange=e=>{const t=e.target;if(!t.classList.contains('rzGot'))return;const g=st.set.rzGot||(st.set.rzGot={});g[t.dataset.p]=t.checked;save();render();toast(t.checked?`${t.dataset.p}년 인상 소급분을 받은 것으로 처리했습니다`:`${t.dataset.p}년 인상 소급분을 다시 받을 돈으로 표시합니다`);};}
   catch(e){Y=sy;M=sm;el.style.display='';el.innerHTML=`<b>임금 인상 소급분 계산 오류</b><p class="note">${String(e&&e.message||e)}</p>`;}}
@@ -969,8 +980,8 @@ hf:'<b>반일</b>: 부분파업·조퇴처럼 반만 일한 날. 그날은 원�
 pa:'<b>파업</b>: 파업으로 운행하지 않은 날. 그날 기본급만 빠지고, 결근이 아니라서 그 주 주휴는 그대로 나옵니다. 상여도 그날만큼 줄어듭니다. (2026년 1월 명세서로 확인)',
 mu:'<b>무급</b>: 산재·휴직·결근처럼 회사 급여가 안 나오는 날. 결근도 계산이 같아 무급으로 칠합니다. 그날 기본급·수당이 없고, 그 주 주휴와 무사고 포상금도 빠지고, 그 달을 기준으로 나오는 상여도 무급 날짜만큼 줄어듭니다. 명절수당은 그대로 나옵니다. 오래 쉬었으면 아래 버튼으로 한 달을 한 번에 칠하세요.',
 off:'<b>강집</b>(강제집행): 회사가 쉬라고 한 날. 결근이 아니라 <b>만근 유지</b>, 기본급 176h 그대로(만근 보전). 절에 쉬면 "절강집"으로 유급.',
-tr:'<b>견습</b>: 입사 전 견습 탄 날에 찍습니다(입사일 전 흐린 날짜에만 찍힘). 견습을 찍은 달은 설정에 <b>견습수당</b> 칸이 나오니 명세서 금액을 넣으세요.',
-bg:'<b>유급병가</b>: 회사가 병가 급여를 주는 특별한 경우에만 씁니다. <b>보통 병가는 "무급"으로 칠하세요.</b> 그날 기본급 8h는 병가 시급(기본은 전달 시급, 설정에서 고칠 수 있음)으로 따로 나오고 연장·야간은 없습니다. 병가만 있는 주는 주휴가 없고, 만근이 아니라 무사고 포상금도 없습니다. 상여 계산의 월기본급에서는 병가 날이 빠집니다. (2023년 2월 명세서 한 장으로 맞춘 규칙)', sh:'<b>쉬프트</b>: 쉬는 날(회색 칸)에 한 쉬프트 근무. 명세서 식대로 10h × 1.5 = 15h로 계산합니다. 다시 누르면 취소. 반 쉬프트처럼 버튼에 없는 것은 설정의 <b>기타 수당</b> 칸에 명세서 금액을 넣으세요.', sim:'<b>심야</b>: 심야 운행한 날에 누르면 4h분이 더 붙습니다. 다시 누르면 취소됩니다.',
+tr:'<b>견습</b>: 입사 전 견습 탄 날에 찍습니다(입사일 전 흐린 날짜에만 찍힘). 견습을 찍은 달은 달력 아래 "이 달 수당"에 <b>견습수당</b> 칸이 나오니 명세서 금액을 넣으세요.',
+bg:'<b>유급병가</b>: 회사가 병가 급여를 주는 특별한 경우에만 씁니다. <b>보통 병가는 "무급"으로 칠하세요.</b> 그날 기본급 8h는 병가 시급(기본은 전달 시급, 달력 아래 "이 달 수당"에서 고칠 수 있음)으로 따로 나오고 연장·야간은 없습니다. 병가만 있는 주는 주휴가 없고, 만근이 아니라 무사고 포상금도 없습니다. 상여 계산의 월기본급에서는 병가 날이 빠집니다. (2023년 2월 명세서 한 장으로 맞춘 규칙)', sh:'<b>쉬프트</b> (<b>다른 회사 내용 · 참고용</b>): 쉬는 날(회색 칸)에 한 쉬프트 근무. 명세서 식대로 10h × 1.5 = 15h로 계산합니다. 다시 누르면 취소. 반 쉬프트처럼 버튼에 없는 것은 달력 아래 "이 달 수당"의 <b>기타 수당</b> 칸에 명세서 금액을 넣으세요.', sim:'<b>심야</b>: 심야 운행한 날에 누르면 4h분이 더 붙습니다. 다시 누르면 취소됩니다.',
 sub:'<b>대체</b>: 쉬는 날 근무를 평일 휴무와 맞바꾼(상계) 경우. 회색 칸에 오전·오후를 칠한 뒤 누르면 가산 없이 정상 근무로 계산합니다. 맞바꿔 쉰 평일은 "강집"으로 칠하세요.',
 hol:'<b>절</b>: 공휴일 켜고 끄기. 인정 안 되는 대체공휴일은 끄고, 임시공휴일·선거일은 켜세요.',
 auto:'<b>되돌림</b>: 누른 날을 처음 상태로 돌립니다.',
@@ -1025,14 +1036,12 @@ document.querySelectorAll('.rzf').forEach(e=>e.addEventListener('change',()=>{st
 
 function setTab(t){document.body.dataset.tab=t;document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));try{sessionStorage.setItem('busTab',t)}catch(e){}}
 document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.tab);window.scrollTo({top:0});}));
-try{const t=sessionStorage.getItem('busTab');if(t==='sg'||t==='help')setTab(t);}catch(e){}
+try{const t=sessionStorage.getItem('busTab');if(t==='sg'||t==='help'||t==='set')setTab(t);else if(!t&&!(st.set&&st.set.join))setTab('set');}catch(e){}
 {const g=document.getElementById('qGoSg');if(g)g.addEventListener('click',e=>{e.preventDefault();setTab('sg');setTimeout(()=>{const t=document.getElementById('sgCases');if(t)t.scrollIntoView({block:'start'});},30);});}
 function chipsOpen(o){const c=$('chips');c.classList.toggle('open',o);const m=c.querySelector('.more');m.textContent=o?'접기':'더보기';m.setAttribute('aria-expanded',String(o));try{localStorage.setItem('busChipsOpen',o?'1':'')}catch(e){}}
 try{if(localStorage.getItem('busChipsOpen'))chipsOpen(true);}catch(e){}
-function qsOpen(o,save){const q=$('qs');if(!q)return;q.classList.toggle('closed',!o);$('qsHead').setAttribute('aria-expanded',String(o));if(save){try{localStorage.setItem('busQsOpen',o?'1':'0')}catch(e){}}}
-$('qsHead').addEventListener('click',()=>qsOpen($('qs').classList.contains('closed'),true));
-$('qsHead').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();qsOpen($('qs').classList.contains('closed'),true);}});
-{let v=null;try{v=localStorage.getItem('busQsOpen')}catch(e){}qsOpen(v===null?!st.set.join:v==='1',false);}
+function qsOpen(o,save){const q=$('qs');if(!q)return;q.classList.toggle('closed',!o);$('qsHead').setAttribute('aria-expanded',String(o));if(save){try{localStorage.setItem('busQsOpen2',o?'1':'0')}catch(e){}}}
+{let v=null;try{}catch(e){}qsOpen(true,false);}
 let restMode='all';
 function syncRest(){const r=restFor(Y,M,1);$('rest').value=r.rest;$('juhu').value=r.juhu;
   document.querySelectorAll('#restMode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===restMode)));
