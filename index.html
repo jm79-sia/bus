@@ -276,6 +276,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .sheet input{font:inherit;font-size:16px;min-height:44px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
 .mnote{margin-top:8px}
 .rst{margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--rule)}.rst [hidden]{display:none}.rst .ghost{width:100%;font-size:15px;font-weight:600}.rst .rsO{color:var(--red)}.rsb{border:2px solid var(--red);border-radius:12px;padding:12px 14px 14px;background:var(--panel)}.rsb p{margin:0 0 8px;font-size:15px;line-height:1.6}.rsb p:first-child{font-size:17px}.rsg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.rst .rsX{background:var(--red);border-color:var(--red);color:var(--bg);font-weight:700}.rst .rsk{color:var(--blue)}#rsB.no{color:var(--amber);font-weight:700}
+.ttl{width:fit-content;max-width:100%}.ttl .mk{margin:0 0 2px;text-align:right;font-size:12.5px;line-height:1.35;font-weight:400;color:var(--mute)}.ttl .mk b{font-weight:500;color:var(--ink)}@media(min-width:760px){.ttl .mk{font-size:14px;margin-bottom:8px}}
 .ins{margin-top:8px}.ins>button{font:inherit;font-size:14.5px;font-weight:600;width:100%;min-height:42px;border:1px dashed var(--rule);border-radius:12px;background:none;color:var(--blue)}.insp{margin-top:8px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--panel);font-size:15px;line-height:1.65}.insp p{margin:0 0 8px}.insp ol{margin:0 0 8px;padding-left:22px}.insp .ghost{width:100%;margin:2px 0 8px;font-weight:700;color:var(--blue)}.insp small{display:block;color:var(--mute);font-size:13.5px;line-height:1.55}
 .ghost.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
 .logb{margin-top:12px}
@@ -347,9 +348,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </head>
 <body data-tab="home">
 <header class="band t-home hdr" style="padding-bottom:0">
-  <h1>달력형 서울버스 급여 계산기</h1>
+  <div class="ttl"><h1>달력형 서울버스 급여 계산기</h1><p class="mk">Made by <b>E.S &amp; J.M</b></p></div>
   <p class="sub hd0">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다.</p>
-  <p class="sub hd1"><b>참고용</b> · 실제는 회사 명세서 확인 · <span style="white-space:nowrap">2026.12.30-1 판</span></p>
+  <p class="sub hd1"><b>참고용</b> · 실제는 회사 명세서 확인 · <span style="white-space:nowrap">2026.12.30-9 판</span></p>
 </header>
 <nav class="tabs" aria-label="화면 이동"><div class="nvr"><button type="button" id="nvH"><i>☰</i>메뉴</button><button type="button" id="nvP" class="nvb"></button><button type="button" id="nvT"><b></b><small>설명 보기 <i>?</i></small></button><button type="button" id="nvJ" class="nvb"></button></div><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybrow"><div class="ybinfo" id="ybInfo" aria-live="polite"></div><button type="button" id="ybPay" aria-label="이번 달 급여 예상, 누르면 월 명세로 이동"><small>급여 예상 ›</small><b id="ybPayV"></b></button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
 <div class="nojoin" id="noJoin" hidden><p><b id="njT"></b><br><span class="njx" id="njH"></span></p><button type="button" id="njGo">설정에서 넣기</button></div>
